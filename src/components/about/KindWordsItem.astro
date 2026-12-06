@@ -1,0 +1,54 @@
+---
+// Safe to edit by hand
+// One quote on the About "Kind words" wall (split out of KindWords.astro on
+// 2026-12-06 so the first six and the folded rest share one markup).
+import Stars from '@/components/reviews/Stars.astro';
+import { splitStega } from '@/lib/preview-stega';
+import { displayName } from '@/lib/reviews';
+import { httpUrl, kindWordsList, monthYear, quoteSize, reviewSource } from '@/lib/kind-words';
+
+interface Props {
+  t: ReturnType<typeof kindWordsList>[number];
+}
+const { t } = Astro.props as Props;
+const plain = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
+const src = reviewSource(t);
+const href = src.kind === 'google' ? httpUrl(t.reviewUrl) : null;
+const when = monthYear(t.date);
+---
+
+<li class:list={['kw__item', `kw__item--${quoteSize(t.quote)}`]}>
+  <figure>
+    <blockquote>
+      <p>{t.quote}</p>
+    </blockquote>
+    <figcaption>
+      <span class="kw__who">{displayName(t.attribution)}</span>
+      {(when || src.text) && (
+        <span class="kw__meta">
+          {when && <time datetime={plain(t.date)}>{when}</time>}
+          {src.text && (
+            <span class="kw__src">
+              {src.stars != null && (
+                <>
+                  <Stars rating={src.stars} class="kw__stars" />
+                  <span class="sr-only">{src.stars} out of 5 stars </span>
+                </>
+              )}
+              {href ? (
+                <a class="r-link" href={href} target="_blank" rel="noopener noreferrer">
+                  {src.text}
+                  <span class="sr-only">
+                    : {displayName(plain(t.attribution))}’s review, opens in a new tab
+                  </span>
+                </a>
+              ) : (
+                src.text
+              )}
+            </span>
+          )}
+        </span>
+      )}
+    </figcaption>
+  </figure>
+</li>

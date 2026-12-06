@@ -14,9 +14,9 @@
 //   Latest Instagram posts (Linen chip, optional)    InstagramFeed (nothing without a feed)
 //   Extra sections (Studio, optional)                SectionRenderer
 //
-// The form's behaviour (fields, Web3Forms payload, validation, honeypot,
-// ?type= preselect, draft autosave) lives in ContactForm.tsx and did not change
-// in the rebuild; only its look and grouping did.
+// The form's behaviour (Web3Forms payload, honeypot, ?type= preselect, draft
+// autosave) lives in ContactForm.tsx; its fields were regrouped and trimmed in the
+// 2026-12-06 conversion pass (DESIGN.md "The conversion pass").
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getContactPage, getHomePage, getServicesPage, getSiteSettings } from '@/lib/queries';
@@ -79,6 +79,12 @@ const consult = services.find(
   (s) => /consult/i.test(s?.slug?.current ?? '') || /consult/i.test(s?.name ?? ''),
 );
 
+// Every posted price, so the form's project-type rows can print the price
+// beside each service name (matched by name in ContactForm). Read, never typed.
+const servicePrices = services
+  .filter((s) => s?.name && s?.price)
+  .map((s) => ({ name: s.name as string, price: s.price as string }));
+
 // Post-inquiry roadmap: prefer the structured steps when present; fall through
 // to the legacy whatToExpectContent when the array is empty.
 interface RoadmapStep {
@@ -128,6 +134,19 @@ const schemas = [
         {satisfactionGuarantee && <p class="note__promise">{satisfactionGuarantee}</p>}
       </header>
 
+      <div class="note__form">
+        <ContactForm
+          client:visible
+          projectTypes={page?.formProjectTypeOptions}
+          locations={page?.formLocationOptions}
+          budgets={page?.formBudgetOptions}
+          timelines={page?.formTimelineOptions}
+          sources={page?.formSourceOptions}
+          prices={servicePrices}
+          schedulingLink={schedulingLink}
+        />
+      </div>
+
       <div class="note__aside">
         <ContactAside
           photo={staciPhoto}
@@ -138,17 +157,6 @@ const schemas = [
           phone={phone}
           hasScheduling={Boolean(schedulingLink)}
           ratingSettings={siteSettings}
-        />
-      </div>
-
-      <div class="note__form">
-        <ContactForm
-          client:visible
-          projectTypes={page?.formProjectTypeOptions}
-          locations={page?.formLocationOptions}
-          budgets={page?.formBudgetOptions}
-          timelines={page?.formTimelineOptions}
-          sources={page?.formSourceOptions}
         />
       </div>
     </div>
@@ -199,18 +207,20 @@ const schemas = [
 </BaseLayout>
 
 <style>
-  /* ---- The note: heading + form on the left, Staci on the right. Grid
-     areas put the aside BEFORE the form on phones (so email and phone are
-     close to the top) and beside it, sticky, on desktop. ---- */
+  /* ---- The note: heading + form on the left, Staci on the right. On
+     phones the form comes straight after the heading and Staci's card
+     follows it (2026-12-06, the conversion pass: the aside used to come
+     first and pushed the first field about 2,000px down; email and phone
+     are also in the phone menu). Beside it, sticky, on desktop. ---- */
   .note {
-    padding-block: clamp(4rem, 8vw, 7rem) clamp(4.5rem, 9vw, 8rem);
+    padding-block: clamp(3rem, 6vw, 7rem) clamp(4.5rem, 9vw, 8rem);
   }
   .note__grid {
     display: grid;
     grid-template-areas:
       'head'
-      'aside'
-      'form';
+      'form'
+      'aside';
     gap: 2.5rem;
   }
   .note__head {

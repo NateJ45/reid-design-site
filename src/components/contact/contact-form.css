@@ -503,3 +503,165 @@
   font-weight: 400;
   color: var(--color-ink-2);
 }
+
+/* ---- The service, as priced rows (2026-12-06, the conversion pass) -------
+   Each project type is a real radio inside a label row: a ring, the name,
+   and the posted price on the right when one matches. The selected row takes
+   a paint-chip tint and an ink ring; the focus outline is on the row, drawn
+   with :focus-within so it paints for the native radio in every engine. */
+.cf-types {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cf-types > legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+}
+.cf-types__list {
+  display: grid;
+  gap: 0.5rem;
+}
+.cf-type {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--cf-border);
+  border-radius: 0.4rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+  scroll-margin-top: 9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cf-type {
+    transition:
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.cf-type:hover {
+  border-color: var(--color-chip-7);
+}
+.cf-type:has(:checked) {
+  border-color: var(--color-ink);
+  background: var(--color-chip-1);
+}
+.cf-type:focus-within {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.cf-type__input {
+  /* Visually hidden but focusable: the row and its ring are the control. */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.cf-type__dot {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+}
+.cf-type__dot::after {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transform: scale(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cf-type__dot::after {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.cf-type:has(:checked) .cf-type__dot::after {
+  transform: scale(1);
+}
+.cf-type__name {
+  font: 400 1rem/1.35 var(--font-body);
+}
+.cf-type__price {
+  font: 400 1.05rem/1.2 var(--font-display);
+  text-align: right;
+  white-space: nowrap;
+}
+.cf-types:has([aria-invalid='true']) .cf-type {
+  border-color: var(--cf-error);
+}
+
+/* ---- A few more details: the optional drawer ----------------------------
+   A native <details>, so it opens with Enter or Space and needs no script.
+   The summary reads like the group legends above it (swatch, Zodiak name),
+   with a plain line saying what is inside and that it is optional. */
+.cf-more {
+  min-width: 0;
+  border-block: 1px solid var(--color-rule);
+}
+.cf-more__sum {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'sw title chev'
+    '. note chev';
+  align-items: center;
+  column-gap: 0.85rem;
+  row-gap: 0.2rem;
+  min-height: 3.25rem;
+  padding: 1.1rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 0.4rem;
+}
+.cf-more__sum::-webkit-details-marker {
+  display: none;
+}
+.cf-more__sum:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.cf-more__sum .cf-legend__sw {
+  grid-area: sw;
+}
+.cf-more__title {
+  grid-area: title;
+  font: 300 clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem) / 1.15 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+.cf-more__note {
+  grid-area: note;
+  font: 400 0.95rem/1.4 var(--font-body);
+  color: var(--color-ink-2);
+}
+.cf-more__chev {
+  grid-area: chev;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 1.5px solid var(--color-ink);
+  border-bottom: 1.5px solid var(--color-ink);
+  transform: translateY(-25%) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cf-more__chev {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.cf-more[open] .cf-more__chev {
+  transform: translateY(25%) rotate(-135deg);
+}
+.cf-more__body {
+  display: grid;
+  gap: 1.35rem;
+  padding: 0.5rem 0 1.75rem;
+}
