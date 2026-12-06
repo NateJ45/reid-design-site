@@ -218,7 +218,9 @@ no decorative numbering.
 - `home/PaintChips.astro`: services as a paint strip, one chip per service on the
   ramp (skipping Warm Bronze), punched hole, name and price on the face (no
   "No. 01"), one of Staci's rooms faded into each face (see "Room backdrops").
-  Swipe on phones.
+  Swipe on phones. With more than four services, only the first three are
+  chips; the rest sit under them in an "Also available" price list (name,
+  first feature, price, arrow), 2026-12-06.
 - `home/TapeProcess.astro`: steps as paper cards hanging off a tape measure
   that pulls out on scroll, each marked by its time estimate in Zodiak italic,
   a room faded behind each card; a vertical ruler on phones. The tape is drawn
@@ -878,6 +880,34 @@ phone crops kept almost nothing of the picture.
   barely a third). `SanityImage` now points `object-position` at the
   hotspot whenever it is not cropping on the CDN, so CSS crops keep the
   subject in any box shape.
+
+## The conversion pass (2026-12-06)
+
+Benchmarked against Mobbin (Semrush and Expedia short-first forms, HoneyBook
+and Selfridges priced service pickers, metic. and Unify price lists, Glide's
+review summary). Kept to the existing tokens and grammar; nothing new in the
+palette or type.
+
+- **Contact form:** five required fields (name, email, area, the service,
+  the note), down from seven. The service is a list of real radio rows, each
+  printing its posted price when the name matches a `service` document. Phone,
+  rooms, style, budget, timeline and lead source moved into a closed native
+  `<details>` drawer, "A few more details", all optional (Staci's email reads
+  "Not given" for a blank budget or timeline). A restored draft with any drawer
+  field opens it. The thank-you state offers the free call when a scheduling
+  link is set.
+- **Contact layout:** on phones the form comes straight after "A note to
+  Staci" and her card follows it (markup order too, so the tab order matches).
+  The first field moved up about 700px on a 375px phone.
+- **Home prices:** core three as chips, the rest as an "Also available" list
+  (see Signature components).
+- **About reviews:** the first six quotes show; the rest fold into "Read all N
+  reviews" (native `<details>`). Eight or fewer show in full. The quote markup
+  is `about/KindWordsItem.astro`, and the wall's styles are `is:global`
+  (every selector is `kw`-prefixed) so they reach it.
+- **Audited, left alone:** Services (jump nav and posted prices already),
+  Process (the tape rail already does the stepped timeline), E-Design, FAQ
+  (topic chips with counts, grouped questions), Portfolio, 404, the phone menu.
 
 ## The 404 (2026-10-03)
 

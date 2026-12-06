@@ -2,6 +2,14 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-06: Conversion pass (Contact, Home prices, About reviews)
+
+- `ContactForm.tsx`: required fields cut from seven to five; the project type is priced radio rows (`prices` prop from `contact.astro`, matched by name); phone, rooms, style, budget, timeline and source sit in an optional `<details>` drawer. Budget and timeline are no longer required and send "Not given" when blank. The `?type=` preselect, draft autosave, honeypot and GA4 events are unchanged.
+- `contact.astro`: the form comes before Staci's card in the markup and on phones; `schedulingLink` reaches the thank-you state.
+- `home/PaintChips.astro`: more than four services = three chips plus an "Also available" list.
+- `about/KindWords.astro`: first six quotes, the rest behind "Read all N reviews"; the quote is now `about/KindWordsItem.astro`.
+- DESIGN.md "The conversion pass (2026-12-06)" has the why and the pages audited and left alone.
+
 ## 2026-11-08: Sticky chip above the footer (starter card 224)
 
 - `StickyCTAChip.tsx` now renders into `<body>` through a React portal. `<main>` and the footer both carry a `view-transition-name`, so each is a stacking context, and at the foot of /services/ and project pages the footer painted over the chip even though it reported itself visible (WCAG 2.4.11). It also stays showing while one of its links has keyboard focus.

@@ -30,19 +30,11 @@
 // =============================================================================
 import AboutKicker from '@/components/about/AboutKicker.astro';
 import RatingTag from '@/components/reviews/RatingTag.astro';
-import Stars from '@/components/reviews/Stars.astro';
+import KindWordsItem from '@/components/about/KindWordsItem.astro';
 import { splitScriptAccent } from '@/lib/scriptAccent';
 import { splitStega } from '@/lib/preview-stega';
 import type { GoogleRatingSettings, ReviewLike } from '@/lib/reviews';
-import { displayName } from '@/lib/reviews';
-import {
-  facebookReviewsUrl,
-  httpUrl,
-  kindWordsList,
-  monthYear,
-  quoteSize,
-  reviewSource,
-} from '@/lib/kind-words';
+import { facebookReviewsUrl, httpUrl, kindWordsList, reviewSource } from '@/lib/kind-words';
 
 interface Props {
   eyebrow?: string | null;
@@ -70,6 +62,14 @@ const {
 } = Astro.props as Props;
 
 const list = kindWordsList(reviews);
+// The first six show; the rest fold into a native <details> (2026-12-06, the
+// conversion pass): the full wall ran about 3,000px on a phone, between the
+// story and the closing call. Every review is still on the page and opens with
+// one tap; eight or fewer show in full.
+const FIRST = 6;
+const fold = list.length > FIRST + 2;
+const shown = fold ? list.slice(0, FIRST) : list;
+const folded = fold ? list.slice(FIRST) : [];
 
 // Defaults in Staci's voice. The accent default only applies to the default
 // headline: a headline she typed takes only the accent she typed.
@@ -83,7 +83,6 @@ const googleUrl = httpUrl(siteSettings?.googleBusinessUrl);
 const facebookUrl = facebookReviewsUrl(siteSettings?.socialFacebook);
 const hasGoogle = list.some((t) => reviewSource(t).kind === 'google');
 const hasFacebook = list.some((t) => reviewSource(t).kind === 'facebook');
-const plain = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
 ---
 
 {list.length > 0 && (
@@ -110,49 +109,25 @@ const plain = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
       </header>
 
       <ul class="kw__list" role="list">
-        {list.map((t) => {
-          const src = reviewSource(t);
-          const href = src.kind === 'google' ? httpUrl(t.reviewUrl) : null;
-          const when = monthYear(t.date);
-          return (
-            <li class:list={['kw__item', `kw__item--${quoteSize(t.quote)}`]}>
-              <figure>
-                <blockquote>
-                  <p>{t.quote}</p>
-                </blockquote>
-                <figcaption>
-                  <span class="kw__who">{displayName(t.attribution)}</span>
-                  {(when || src.text) && (
-                    <span class="kw__meta">
-                      {when && <time datetime={plain(t.date)}>{when}</time>}
-                      {src.text && (
-                        <span class="kw__src">
-                          {src.stars != null && (
-                            <>
-                              <Stars rating={src.stars} class="kw__stars" />
-                              <span class="sr-only">{src.stars} out of 5 stars </span>
-                            </>
-                          )}
-                          {href ? (
-                            <a class="r-link" href={href} target="_blank" rel="noopener noreferrer">
-                              {src.text}
-                              <span class="sr-only">
-                                : {displayName(plain(t.attribution))}’s review, opens in a new tab
-                              </span>
-                            </a>
-                          ) : (
-                            src.text
-                          )}
-                        </span>
-                      )}
-                    </span>
-                  )}
-                </figcaption>
-              </figure>
-            </li>
-          );
-        })}
+        {shown.map((t) => (
+          <KindWordsItem t={t} />
+        ))}
       </ul>
+
+      {folded.length > 0 && (
+        <details class="kw__more">
+          <summary class="kw__more-sum">
+            <span class="kw__more-open">Read all {list.length} reviews</span>
+            <span class="kw__more-close">Show fewer</span>
+            <span class="kw__more-chev" aria-hidden="true" />
+          </summary>
+          <ul class="kw__list" role="list">
+            {folded.map((t) => (
+              <KindWordsItem t={t} />
+            ))}
+          </ul>
+        </details>
+      )}
 
       {((hasGoogle && googleUrl) || (hasFacebook && facebookUrl)) && (
         <p class="kw__links">
@@ -176,7 +151,7 @@ const plain = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
   </section>
 )}
 
-<style>
+<style is:global>
   .kw {
     background: var(--color-paper);
     color: var(--color-ink);
@@ -233,6 +208,52 @@ const plain = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
     .kw__list {
       columns: 3;
     }
+  }
+  .kw__more {
+    margin-top: 0.5rem;
+  }
+  .kw__more-sum {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    font: 500 0.95rem/1.2 var(--font-body);
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .kw__more-sum::-webkit-details-marker {
+    display: none;
+  }
+  .kw__more-sum:hover {
+    background: var(--color-chip-1);
+  }
+  .kw__more-sum:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .kw__more-close,
+  .kw__more[open] .kw__more-open {
+    display: none;
+  }
+  .kw__more[open] .kw__more-close {
+    display: inline;
+  }
+  .kw__more-chev {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-20%) rotate(45deg);
+  }
+  .kw__more[open] .kw__more-chev {
+    transform: translateY(20%) rotate(-135deg);
+  }
+  .kw__more[open] > .kw__list {
+    margin-top: 2rem;
   }
   .kw__item {
     break-inside: avoid;
