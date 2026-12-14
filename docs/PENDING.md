@@ -755,6 +755,9 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
   paragraph. It is code, not Sanity copy (PORTS.md card 54): `cfEdgeBeacon` in
   `src/pages/privacy.astro`, which needs setting to `false` if automatic setup is
   ever switched off. The seed's stale "There is no Google Analytics" line is gone too.
+  **Resolved 2026-12-14:** automatic setup was switched off (manual JS snippet), the
+  site renders its own beacon from the `PUBLIC_CF_ANALYTICS_TOKEN` build variable,
+  and `cfEdgeBeacon` is now `false`; `/privacy` still says Cloudflare counts visits.
 
 - **2026-10-02, Portfolio switched ON** (Site settings > Section visibility, set by
   script at Nathan's request; live about 2 minutes later via the publish webhook).
