@@ -42,14 +42,12 @@ import { hasCfAnalytics, hasGa } from '@/lib/analytics-config';
 import { eventsSentence } from '@/lib/event-kinds';
 import { eventsConfig } from '@/config/events';
 
-// Cloudflare's edge adds its Web Analytics beacon to every HTML page, because
-// the zone has Web Analytics on with automatic setup (dashboard > Web Analytics
-// > reiddesignllc.com). That is a dashboard setting, not a build variable, so
-// analytics-config.ts cannot see it, and hasCfAnalytics stays false while
-// PUBLIC_CF_ANALYTICS_TOKEN is unset. Checked live 2026-10-13
-// (static.cloudflareinsights.com/beacon.min.js in the served HTML). If automatic
-// setup is ever switched off, set this to false.
-const cfEdgeBeacon = true;
+// Until 2026-12-14 Cloudflare's edge injected its own beacon (Web Analytics
+// "Automatic setup"), which analytics-config.ts could not see, so this was true.
+// Web Analytics is now on with the manual JS snippet and the site renders its own
+// beacon from the PUBLIC_CF_ANALYTICS_TOKEN build variable, so hasCfAnalytics
+// covers it and nothing is injected at the edge. Keep false.
+const cfEdgeBeacon = false;
 const countsWithCloudflare = hasCfAnalytics || cfEdgeBeacon;
 // What clicks and form actions the site's own GA4 events count (PORTS.md card 217), worked out
 // from src/config/events.ts at build time, like the booleans above. Nothing is stored in Sanity
