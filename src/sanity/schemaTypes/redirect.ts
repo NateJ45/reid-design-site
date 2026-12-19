@@ -34,10 +34,7 @@ export const redirect = defineType({
       type: 'string',
       description:
         'The address people are still using, starting with a slash, like "/old-page". Just the part after the domain, no https://.',
-      validation: (Rule) =>
-        Rule.required()
-          .custom((value) => redirectFromProblem(value) ?? true)
-          .error('Enter the old address, starting with a slash.'),
+      validation: (Rule) => Rule.required().custom((value) => redirectFromProblem(value) ?? true),
     }),
     defineField({
       name: 'to',
@@ -46,13 +43,11 @@ export const redirect = defineType({
       description:
         'Where to forward: a page on this site like "/contact", or a full web address like "https://example.org".',
       validation: (Rule) =>
-        Rule.required()
-          .custom(
-            (value, context) =>
-              redirectToProblem(value, (context.document as { from?: string } | undefined)?.from) ??
-              true,
-          )
-          .error('Enter where to send people (a page address or a full link).'),
+        Rule.required().custom(
+          (value, context) =>
+            redirectToProblem(value, (context.document as { from?: string } | undefined)?.from) ??
+            true,
+        ),
     }),
     defineField({
       name: 'permanent',
