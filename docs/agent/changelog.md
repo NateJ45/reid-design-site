@@ -2,6 +2,11 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-19: Staci has the Media library
+
+- `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), so the staff view shows it in the menu and in search. The Report stays with administrators; `src/lib/reid-staff-tools.test.ts` pins the list. No Sanity role or permission changed.
+- The Site Guide's "Add or change a picture" says where it is, and that deleting a photo there is for good.
+
 ## 2026-12-19: Footer tagline in the Live preview
 
 - The footer split its tagline on spaces while the preview's hidden edit data was still attached. `\s` matches U+FEFF, one of the characters that data is made of, so it was shredded: the console logged "Failed to decode stega" and the italic words were lost in the preview (older than the new Studio: 2026-09-30). `src/lib/tagline.ts` splits the clean words and puts the data back whole. The live site is unchanged.

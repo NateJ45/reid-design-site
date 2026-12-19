@@ -277,8 +277,8 @@ single-colour line icons, because the drawn ones turn muddy at 20px on Espresso.
 
 ## Questions for Nathan (none of them block the work)
 
-1. "All pictures" (the Media tool) is hidden from Staci today. In a Studio about pictures she may want it, but it can also
-   delete originals. It stays admin-only until he says otherwise.
+1. "All pictures" (the Media tool). Answered 2026-12-19: Staci has it (`staffTools` in `kit.config.ts`). It can delete
+   originals, so the Site Guide's "Add or change a picture" says to check where a photo is used first.
 2. The Report is administrator-only until Staci has been shown it. Unchanged here.
 
 ## Checks before it ships
