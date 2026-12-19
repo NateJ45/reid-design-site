@@ -66,6 +66,7 @@ export default defineConfig({
       'src/lib/sanity-gaps.test.ts',
       'src/lib/short-links.test.ts',
       'src/lib/no-scheduled-publishing.test.ts',
+      'src/lib/page-addresses.test.ts',
     ],
   },
 });
