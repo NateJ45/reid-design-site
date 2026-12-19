@@ -423,3 +423,26 @@ html .ct .ct-hcell {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ---------- The top bar on a small laptop ---------- */
+/* Sanity's own buttons ("Drafts" and the icons) keep their room, and the search box gives way
+   first. Without this, a long page title pushed the search box underneath them. */
+html .si-shell__bar:not(.si-shell__bar--phone) .ash-bar__sanity {
+  min-width: 206px;
+}
+html .si-shell__bar .ash-search {
+  flex-shrink: 8;
+  min-width: 132px;
+}
+html .ash-bar__date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1023px) {
+  html .si-shell__bar .ash-search {
+    min-width: 44px;
+  }
+  html .ash-search__keys {
+    display: none;
+  }
+}

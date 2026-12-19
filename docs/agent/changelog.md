@@ -11,6 +11,7 @@
 - The Studio has the family's new frame: one grouped menu, a light top bar with search and New, a Home led by the Portfolio's photos, searchable tables, and an editor with settings beside the words. The public pages did not change.
 - This site's choices: `src/sanity/studioInterface.config.ts` and `src/sanity/interface-reid/` (menu head, photo wall, What clients see, Coming up, Start a page). Shared and PORTABLE: `src/sanity/interface/`, the `studio-*` files in `src/lib/`, `tools/studio-bench/`.
 - Sanity's Tasks are off. Comments stay on, because OPERATIONS.md tells Staci to use them.
+- Follow-up the same day: the starter's next round of shared fixes (names stay readable beside the Live preview, the phone menu button has a name), and on small laptops the search box gives way instead of sliding under "Drafts" (`reid.css`).
 - Site Guide, tours and What's new reworded for the menu. Design, and what differs from it: `docs/agent/studio-design.md`.
 
 ## 2026-12-06: Conversion pass (Contact, Home prices, About reviews)
