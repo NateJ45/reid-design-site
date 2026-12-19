@@ -35,7 +35,7 @@ html :is([data-wide]:not([data-collapsed]) .ash-rail__scroll, .ash-nav--drawer) 
   min-height: 34px;
   border-radius: 0;
   font-family: var(--si-display);
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 400;
 }
 html .ash-nav--drawer .ash-item.ash-item {

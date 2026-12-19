@@ -31,7 +31,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
   menu: {
     treatment: 'dark',
     headings: 'plain',
-    width: 252,
+    width: 272,
     showIcons: false,
     brand: MenuBrand,
     mark: '/studio-art/monogram-cream.png',
@@ -79,7 +79,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
           'stats',
           {
             title: 'Your business',
-            to: { pane: 'start-here' },
+            to: { pane: 'start-here;studioNotes' },
             icon: BookIcon,
             hint: 'Your business at a glance, the brand kit and ideas for growing',
           },
@@ -363,7 +363,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         endsAtField: 'showUntil',
       },
     },
-    // One column, full width: the photo grid wants the room, and settings have their own tabs.
+    // One column: photos are the whole page here, and settings have their own tabs.
     plain: ['portfolioPage', 'siteSettings', 'businessInfo', 'redirect'],
   },
 

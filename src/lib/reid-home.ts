@@ -111,3 +111,14 @@ export function comingRows(notices: BoardNotice[], now: number): ComingRow[] {
     })
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
+
+export type MarkerOption = string | { title?: string; value?: unknown };
+
+/** The label of a built-in section, from the list its `section` field offers. */
+export function markerName(section: unknown, list: MarkerOption[] | undefined): string | undefined {
+  if (typeof section !== 'string' || !section) return undefined;
+  for (const o of list ?? []) {
+    if (typeof o !== 'string' && o.value === section) return o.title;
+  }
+  return undefined;
+}
