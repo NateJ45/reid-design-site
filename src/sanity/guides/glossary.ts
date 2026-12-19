@@ -8,8 +8,10 @@
 // Staci would have to look up. The service scope in content.ts holds here too.
 // =============================================================================
 
+import type { GlossaryEntry } from '../../lib/guide-glossary.ts';
+
 /** This site's own words. An entry with the same `word` as a shared one replaces what it gives. */
-export const GLOSSARY = [
+export const GLOSSARY: GlossaryEntry[] = [
   {
     word: 'Accent word',
     means: 'One word of a heading set in the handwriting lettering.',

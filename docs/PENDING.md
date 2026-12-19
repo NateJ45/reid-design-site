@@ -19,8 +19,8 @@ items to "Recently closed" with a date, and prune that section when it grows.
 - [x] **Built 2026-12-19** (starter card 241): `docs/agent/studio-design.md`, "As built".
 - [x] **Media library for Staci** (2026-12-19, Nathan: yes): `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), and the Site Guide warns that deleting a photo there is for good.
 - [x] **Short videos** (2026-12-19): removed, with their recording scripts. They showed the old Studio.
-- [x] **The Site Guide is a wiki** (2026-12-20, starter card 242): every page rewritten, `docs/agent/studio-guides.md`.
-- [ ] **Site Guide pictures**: the ones in `public/guide-shots` (Home, portfolio photos, Quick update, help panel) show the old Studio. Retake with `tools/guide-shots/capture.mjs`.
+- [x] **The Site Guide is a wiki** (2026-12-19, starter cards 242 and 243): every page rewritten, `docs/agent/studio-guides.md`.
+- [x] **Site Guide pictures** (2026-12-19): retaken in the new Studio.
 
 ### From 2026-11-04: the Portfolio is a gallery
 

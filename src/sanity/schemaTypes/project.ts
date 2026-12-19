@@ -2,6 +2,7 @@
 // Project-story narrative, not room-type categorization.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
+import { slugRule } from './_slugRule';
 import { orderRankField } from '@sanity/orderable-document-list';
 import { publishAtField } from './_publishAt';
 
@@ -63,7 +64,7 @@ export const project = defineType({
       type: 'slug',
       description: 'URL-friendly version (auto-generated).',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      validation: slugRule,
     }),
     defineField({
       name: 'metaTitle',

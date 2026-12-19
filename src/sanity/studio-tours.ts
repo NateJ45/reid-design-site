@@ -173,11 +173,12 @@ export const WELCOME: WelcomeConfig = {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
-    date: '2026-12-20',
+    date: '2026-12-19',
     title: 'The Site Guide is all new',
     items: [
       'Every page is rewritten for the new Studio, with the answer first and the extra detail tucked into fold-outs.',
       'The contents stay beside the page you are reading, and the search looks through every word.',
+      'A word with dots under it has a meaning: point at it, or tap it. The Glossary lists them all.',
       'New pages: finding your way around, using Live preview, your photo library, tidying a list, opening hours and holidays, taking something off the website, and what to do when something is not right.',
     ],
   },
