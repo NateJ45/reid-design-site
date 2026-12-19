@@ -134,7 +134,17 @@ export const kitConfig: KitConfig = {
 
   // The Report is left out of staffTools on purpose: only administrators see it until
   // Staci is shown it (add 'report' here then).
-  staffTools: ['home', 'quick-update', 'structure', 'presentation', 'site-guide', 'checkup'],
+  // The Media library is in since 2026-12-19 (Nathan's decision): it can delete an
+  // original photo for good, so the Site Guide says to check where it is used first.
+  staffTools: [
+    'home',
+    'quick-update',
+    'structure',
+    'presentation',
+    'site-guide',
+    'checkup',
+    'media',
+  ],
   toolOrder: [
     'home',
     'report',

@@ -48,7 +48,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
             icon: ImagesIcon,
             hint: 'The photos on your Portfolio page, in their order',
           },
-          'media', // administrators only (kit.config.ts staffTools): it can delete originals
+          'media', // every uploaded photo; Staci sees it too (kit.config.ts staffTools)
         ],
       },
       {

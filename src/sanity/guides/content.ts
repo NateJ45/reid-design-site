@@ -1101,6 +1101,17 @@ export const guides: Guide[] = [
         title: 'Do not shrink photos before uploading.',
         text: 'Upload the original. The website makes the right sizes for phones and laptops by itself.',
       },
+      { kind: 'h', text: 'Every photo you have uploaded' },
+      {
+        kind: 'p',
+        text: 'Click `Media` in the menu to see all of your photos in one place. Click a photo to change its description or see where it is used.',
+      },
+      {
+        kind: 'callout',
+        tone: 'caution',
+        title: 'Deleting a photo there is for good.',
+        text: 'It removes the original, and it does not go to the Trash. Click the photo and look at `References` first: that tab lists everywhere it is used. To take a photo off one page only, remove it on that page instead.',
+      },
     ],
   },
   {

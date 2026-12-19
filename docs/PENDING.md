@@ -17,7 +17,7 @@ items to "Recently closed" with a date, and prune that section when it grows.
 ### From 2026-12-18: the new Studio interface
 
 - [x] **Built 2026-12-19** (starter card 241): `docs/agent/studio-design.md`, "As built".
-- [ ] **Nathan decides**: should Staci see the Media library? It is administrators only, because it can delete original photos (`staffTools` in `src/sanity/kit.config.ts`).
+- [x] **Media library for Staci** (2026-12-19, Nathan: yes): `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), and the Site Guide warns that deleting a photo there is for good.
 - [ ] **Short videos**: the seven clips in `public/guide-videos` show the old Studio. The steps are the same; the frame around them is not. Re-record when convenient.
 - [ ] **Site Guide pictures**: the ones in `public/guide-shots` (Home, portfolio photos, Quick update, help panel) show the old Studio. Retake with `tools/guide-shots/capture.mjs`.
 
