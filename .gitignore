@@ -66,8 +66,6 @@ src/generated/
 
 # Playwright MCP session scratch
 .playwright-mcp/
-tools/tutorial-videos/work/
-tools/tutorial-videos/chk/
 
 # Studio screenshots (tools/studio-bench/shoot.mjs)
 .studio-shots/

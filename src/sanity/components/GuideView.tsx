@@ -22,6 +22,7 @@
 import type { ComponentType } from 'react';
 import { Box, Text } from '@sanity/ui';
 import { useWorkspace } from 'sanity';
+import { findGuide } from '../../lib/studio-look';
 import { guides, SITE } from '../guides/content';
 import { GuidePage } from '../kit/guide/GuidePage';
 import { useStudioLink } from '../kit/shared';
@@ -31,7 +32,7 @@ export function makeGuideView(slug: string): ComponentType<GuideViewProps> {
   return function GuideView({ variant = 'page', onOpen, section }: GuideViewProps) {
     const linkTo = useStudioLink();
     const { title } = useWorkspace();
-    const guide = guides.find((g) => g.slug === slug);
+    const guide = findGuide(guides, slug);
     if (!guide) {
       return (
         <Box padding={4}>

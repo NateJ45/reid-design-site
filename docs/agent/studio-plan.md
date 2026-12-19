@@ -17,25 +17,26 @@ once it is looked up), Nathan the full Studio.
 
 ## Weekly jobs
 
-| Job                                                         | Where it happens                       | Studio surface                                                                            | Guide                                                       |
-| ----------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Answer enquiries (contact form messages, Calendly bookings) | Her email and Calendly, not the Studio | Home, This week: hand tick                                                                | `enquiries`                                                 |
-| Ask a happy client for a Google review                      | Text or email with her review link     | Home, This week: hand tick; the link is in Site settings, Reviews                         | `ask-for-review`                                            |
-| Add a review that came in                                   | Phone                                  | Quick update, "Add a review"; Home big button                                             | `add-review`                                                |
-| Put up or take down a notice ("Booking for March")          | Phone                                  | Quick update, "Post a notice"; Announcements list                                         | `announcement`                                              |
-| Work on a room story (photos, the brief, her design call)   | Laptop                                 | Home big button "Start a room story"; Content, Room stories; Coming up for scheduled ones | `first-room-story`, `room-story-photos`, `schedule-a-story` |
-| See whether the last change is live; clear the Checkup      | Either                                 | Home, Your website, Needs you; This week ticks "Checkup is clear" by itself               | `website-status`, `check-page`                              |
+| Job                                                         | Where it happens                       | Studio surface                                                              | Guide                                      |
+| ----------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
+| Answer enquiries (contact form messages, Calendly bookings) | Her email and Calendly, not the Studio | Home, This week: hand tick                                                  | `enquiries`                                |
+| Ask a happy client for a Google review                      | Text or email with her review link     | Home, This week: hand tick; the link is in Site settings, Reviews           | `ask-for-review`                           |
+| Add a review that came in                                   | Phone                                  | Quick update, "Add a review"; Home big button                               | `add-review`                               |
+| Put up or take down a notice ("Booking for March")          | Phone                                  | Quick update, "Post a notice"; Announcements list                           | `announcement`                             |
+| Add photos to the Portfolio                                 | Either                                 | Home big button, `Portfolio photos`; one photo at a time from Quick update  | `portfolio-photos`, `portfolio-photo-tips` |
+| See whether the last change is live; clear the Checkup      | Either                                 | Home, Your website, Needs you; This week ticks "Checkup is clear" by itself | `website-status`, `check-page`             |
 
 ## Monthly and when it happens
 
-| Job                                        | Studio surface                                                                  | Guide           |
-| ------------------------------------------ | ------------------------------------------------------------------------------- | --------------- |
-| Check the Google rating                    | Home big button; This week ticks itself for 30 days after "Rating last checked" | `google-rating` |
-| Add a press mention                        | Quick update, "Add a press mention" (new 2026-10-19); Content, Press            | `press`         |
-| Answer a question clients keep asking      | Quick update, "Add a question" (new 2026-10-19); Content, Questions             | `add-question`  |
-| Feature a review, or hide one              | Content, Reviews                                                                | `add-review`    |
-| Change availability ("Booking for spring") | Quick update, "Change your availability"; Home, Your pages                      | `availability`  |
-| Change the booking link or its words       | Contact page, Scheduling tab                                                    | `enquiries`     |
+| Job                                        | Studio surface                                                                  | Guide               |
+| ------------------------------------------ | ------------------------------------------------------------------------------- | ------------------- |
+| Check the Google rating                    | Home big button; This week ticks itself for 30 days after "Rating last checked" | `google-rating`     |
+| Add a press mention                        | Quick update, "Add a press mention" (new 2026-10-19); Content, Press            | `press`             |
+| Answer a question clients keep asking      | Quick update, "Add a question" (new 2026-10-19); Content, Questions             | `add-question`      |
+| Feature a review, or hide one              | Content, Reviews                                                                | `add-review`        |
+| Change availability ("Booking for spring") | Quick update, "Change your availability"; Home, Your pages                      | `availability`      |
+| Change the booking link or its words       | Contact page, Scheduling tab                                                    | `enquiries`         |
+| Change opening hours, or a holiday closure | Business info                                                                   | `hours-and-address` |
 
 ## Seasonal and yearly
 
@@ -60,8 +61,8 @@ once it is looked up), Nathan the full Studio.
   needs a dozen photos and a laptop.
 - **Content** is the desk, in job order: Room stories first, then Pages, then Prices, reviews and lists, then
   Announcements, Start Here and the Trash. Lists Staci fills explain themselves while empty.
-- **Site Guide** has a guide for every job in the tables, with pictures of the real Studio where a step is about
-  finding a button (`src/sanity/guides/shots.ts`), and "How to" chips beside the fields people get wrong.
+- **Site Guide** has a page for every job in the tables, in the family's wiki layout (card 242), and "How to" chips
+  beside the fields people get wrong. How to write one: `docs/agent/studio-guides.md`.
 - **Tours** (card 137, `src/sanity/studio-tours.ts`): a welcome, a first-run tour, "How this screen works" on Home
   and Quick update, and a room story tour on demand.
 

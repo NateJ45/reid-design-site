@@ -2,6 +2,14 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-20: The Site Guide is a wiki, and every page is rewritten (starter card 242)
+
+- The Site Guide has the family's wiki layout: contents beside the page, search through every word, fold-outs, tables and links between pages. Shared and PORTABLE: `src/sanity/kit/guide/`, `src/lib/guide-wiki.ts`, `src/lib/studio-words.ts`. How to write a page: `docs/agent/studio-guides.md`.
+- `src/sanity/guides/content.ts` is rewritten for the new Studio in eight sections. All 39 old addresses (slugs) still work. New pages: `find-your-way`, `live-preview`, `photo-library`, `lists`, `hours-and-address`, `take-it-down`, `something-wrong`.
+- `src/lib/guide-wording.test.ts` fails when a guide names a button or screen the Studio does not have. Names from other places go in `src/sanity/guides/outside.ts`.
+- The last clip files are gone: `src/sanity/guides/videos.ts`, `tools/tutorial-videos/`.
+- Live preview's page menu can put a page Staci built in or out of the top menu (`preview.menu: 'switch'`).
+
 ## 2026-12-19: The guide clips are gone
 
 - The seven "Watch how it is done" clips in the Site Guide showed the old Studio. Removed: the files in `public/guide-videos/`, their scripts and `studio-video-scripts.md`, the guides' clip links, and the What's new line about them. `src/sanity/guides/videos.ts` is empty, so the row hides itself; the shared clip code is the starter's to remove.

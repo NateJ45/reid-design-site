@@ -406,6 +406,9 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
   stale: [],
 
   preview: {
+    // A page Staci builds joins the top menu by its own switch (Header.astro reads
+    // addToMainNav), so Live preview's page menu can turn it on and off (card 242).
+    menu: 'switch',
     pages: [
       { type: 'homePage', label: 'Home' },
       { type: 'aboutPage', label: 'About' },
