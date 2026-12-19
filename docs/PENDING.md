@@ -18,7 +18,8 @@ items to "Recently closed" with a date, and prune that section when it grows.
 
 - [x] **Built 2026-12-19** (starter card 241): `docs/agent/studio-design.md`, "As built".
 - [x] **Media library for Staci** (2026-12-19, Nathan: yes): `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), and the Site Guide warns that deleting a photo there is for good.
-- [ ] **Short videos**: the seven clips in `public/guide-videos` show the old Studio. The steps are the same; the frame around them is not. Re-record when convenient.
+- [x] **Short videos** (2026-12-19): removed, with their recording scripts. They showed the old Studio.
+- [ ] **Rewrite the Site Guide as a wiki**: waits for the shared guide layout from the starter. Afterwards delete `src/sanity/guides/videos.ts`, if the shared kit no longer imports it.
 - [ ] **Site Guide pictures**: the ones in `public/guide-shots` (Home, portfolio photos, Quick update, help panel) show the old Studio. Retake with `tools/guide-shots/capture.mjs`.
 
 ### From 2026-11-04: the Portfolio is a gallery
@@ -55,8 +56,8 @@ Staci wants a plain gallery with no commentary, so room stories are retired and 
 ### From 2026-10-19: the Studio made complete for Staci (phase A; plan in `docs/agent/studio-plan.md`)
 
 - [x] Card 137 wired (2026-10-19): tours, welcome and What's new from `src/sanity/studio-tours.ts`; Quick update edit jobs for the Google rating and availability; pick lists on the review and question forms.
-- [ ] **Videos, phone clips**: re-record the five scripts in `tools/tutorial-videos/scripts/` with Astro's dev toolbar and Sanity's "What's new" toast hidden (script `cover.selectors`), check every caption frame, register them in `src/sanity/guides/videos.ts` and add each guide's `video` (add-review, announcement, press, add-question, google-rating).
-- [x] **Videos, desk clips**: first room story, change a price and trash from `docs/agent/studio-video-scripts.md`. They need a signed-in Studio that can publish (the kit harness refuses writes), then `videos.ts` entries and each guide's `video`. _(room stories retired 2026-11-04; change a price and trash remain unrecorded, and the desk clip add-portfolio-photos exists)_
+- [x] **Videos, phone clips**: dropped 2026-12-19, all guide clips were removed.
+- [x] **Videos, desk clips**: dropped 2026-12-19, all guide clips were removed.
 - [x] **Post a photo onto a room story** (starter card 143, `postPhoto.stories`, 2026-10-20): built and unit-tested; signed in, pick a room story, add one photo with alt text, check it lands on the story's DRAFT gallery and nothing publishes, then Trash the test photo. No phone clip: it needs a real story, so it was not recorded. _(now posts onto the Portfolio, see the top of this file)_
 - [ ] Signed in, take the first-run tour and "How this screen works" on Home and Quick update at desktop and phone width, and check every spotlight lands on its button.
 - [ ] **The `publish-button` picture** still shows the wireframe: the kit harness signs in as a pretend user who cannot publish, so its Publish button is greyed. Capture it signed in (studio-kit.md, "Real captures in the guides").

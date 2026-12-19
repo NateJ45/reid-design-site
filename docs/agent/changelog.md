@@ -2,6 +2,10 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-19: The guide clips are gone
+
+- The seven "Watch how it is done" clips in the Site Guide showed the old Studio. Removed: the files in `public/guide-videos/`, their scripts and `studio-video-scripts.md`, the guides' clip links, and the What's new line about them. `src/sanity/guides/videos.ts` is empty, so the row hides itself; the shared clip code is the starter's to remove.
+
 ## 2026-12-19: Staci has the Media library
 
 - `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), so the staff view shows it in the menu and in search. The Report stays with administrators; `src/lib/reid-staff-tools.test.ts` pins the list. No Sanity role or permission changed.

@@ -63,7 +63,7 @@ once it is looked up), Nathan the full Studio.
 - **Site Guide** has a guide for every job in the tables, with pictures of the real Studio where a step is about
   finding a button (`src/sanity/guides/shots.ts`), and "How to" chips beside the fields people get wrong.
 - **Tours** (card 137, `src/sanity/studio-tours.ts`): a welcome, a first-run tour, "How this screen works" on Home
-  and Quick update, and a room story tour on demand. Video scripts for the jobs that most need watching are in `docs/agent/studio-video-scripts.md`.
+  and Quick update, and a room story tour on demand.
 
 ## Card 137 (landed 2026-10-19 while this was written)
 
@@ -73,11 +73,7 @@ once it is looked up), Nathan the full Studio.
 - **Tours, welcome and What's new** are wired from `src/sanity/studio-tours.ts` (first run, Home, Quick update, and a
   room story tour on demand).
 - **Post a photo** (starter card 143): `postPhoto.stories` in `kit.config.ts` offers each room story as a place for one photo, with alt text required. It is added to the story's DRAFT gallery (made from the published copy when there is none) and never publishes; Staci presses Publish at her desk. One photo per pass, "Post another photo" after each.
-- **Videos**: five phone scripts are in `tools/tutorial-videos/scripts/` (add a review, post a notice, add a press
-  mention, add a question, update the Google rating) and were recorded once, but not registered: the recording showed
-  Sanity's "What's new" toast and Astro's dev toolbar, so they need a re-record with those hidden (see PENDING). The desk
-  clips in `docs/agent/studio-video-scripts.md` (first room story, change a price, trash) need a signed-in Studio that
-  can publish. No guide has a `video` yet, so Home's "Watch how it is done" stays hidden.
+- **Videos**: none. The seven clips showed the old Studio and were removed 2026-12-19, with their scripts.
 
 ## Bigger ideas (not built)
 
