@@ -29,6 +29,37 @@ import type { GuideShotData } from '../../lib/studio-look.ts';
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   // Retaken 2026-12-19 in the new Studio, from the test bench (the real Studio with a pretend
   // signed-in user and the public dataset; nothing is written), light.
+  'publish-button': {
+    src: '/guide-shots/publish-button.webp',
+    alt: 'The top of Business info in the editor: the Changes label, with the Publish button at its right.',
+    width: 900,
+    height: 208,
+    marks: [
+      {
+        kind: 'ring',
+        x: 63.5,
+        y: 14,
+        w: 15,
+        h: 21,
+        label: 'You have changes that visitors cannot see yet.',
+      },
+      { kind: 'ring', x: 79, y: 7, w: 20, h: 36, label: 'Press this to put them on the website.' },
+    ],
+  },
+  'help-panel': {
+    src: '/guide-shots/help-panel.webp',
+    alt: 'Help for this page, open on the Portfolio: Worth a look, with nothing to flag, then How to, with three guides to choose from.',
+    width: 388,
+    height: 490,
+    marks: [],
+  },
+  'quick-update-tiles': {
+    src: '/guide-shots/quick-update-tiles.webp',
+    alt: 'The top of Quick update on a phone. The first four of its seven buttons: Post a photo, Add a review, Post a notice and Add a press mention.',
+    width: 585,
+    height: 816,
+    marks: [],
+  },
   'publish-menu': {
     src: '/guide-shots/publish-menu.webp',
     alt: 'The foot of a page in the editor, with the menu open from the three dots beside Publish: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
