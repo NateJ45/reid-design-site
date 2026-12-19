@@ -19,12 +19,13 @@ items to "Recently closed" with a date, and prune that section when it grows.
 - [x] **Built 2026-12-19** (starter card 241): `docs/agent/studio-design.md`, "As built".
 - [ ] **Nathan decides**: should Staci see the Media library? It is administrators only, because it can delete original photos (`staffTools` in `src/sanity/kit.config.ts`).
 - [ ] **Short videos**: the seven clips in `public/guide-videos` show the old Studio. The steps are the same; the frame around them is not. Re-record when convenient.
+- [ ] **Site Guide pictures**: the ones in `public/guide-shots` (Home, portfolio photos, Quick update, help panel) show the old Studio. Retake with `tools/guide-shots/capture.mjs`.
 
 ### From 2026-11-04: the Portfolio is a gallery
 
 Staci wants a plain gallery with no commentary, so room stories are retired and the Portfolio is one list of photos (`portfolioPage.gallery`).
 
-- [ ] **Staci adds her photos**: Home, `Add portfolio photos`, `Choose photos`, Publish. Until then `/portfolio/` says "New photos are on the way." and the menu link is live.
+- [x] **Staci adds her photos**: done; the live `/portfolio/` page showed 21 on 2026-12-19.
 - [x] **Signed in, once (2026-11-04)**: `Choose photos` with two test images landed both on the draft at the right shape; the draft was discarded. The two test images stay in the Media library as unused assets (`upload-test-wide.jpg`, `upload-test-tall.jpg`), safe for Nathan to delete there.
 - [ ] **Dead-code candidate**: room story code is dormant, not deleted: `project` schema (kept for the stored draft `drafts.project.firstRoomStory` and references), `[slug].astro`, `detail/ProjectDetail.astro`, `ProjectBoard`, `ProjectCard`, `ProjectGallery`, `FeaturedWork`, `PortfolioCursor`, `PortfolioFilterChips`, `CaseStudyTOC`, `ProjectMetaBand`, `templates.ts` "project-story", `seed-room-story-placeholder.mjs`.
 

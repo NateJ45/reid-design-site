@@ -25,7 +25,7 @@ html .ash-nav > .ash-group + .ash-group {
 html .ash-nav > .ash-group:first-child {
   padding-top: 0;
 }
-html .ash-group .ash-group__title {
+html :is([data-wide]:not([data-collapsed]) .ash-rail__scroll, .ash-nav--drawer) .ash-group__title {
   padding: 2px 12px 4px;
   font-size: 13px;
   font-weight: 500;
@@ -225,7 +225,7 @@ html .ahm-card__title {
   font-family: var(--si-display);
   font-size: 19px;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .rdh-chips li:nth-child(4n + 2) .rdh-chip__color {
   background: #e2cfbd;
@@ -302,12 +302,14 @@ html .ahm-card__title {
     gap: 8px;
   }
   .rdh-chip {
-    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-columns: minmax(max-content, 42%) minmax(0, 1fr);
     grid-template-rows: auto;
   }
   .rdh-chip__color {
     min-height: 52px;
     align-items: center;
+    max-width: 170px;
+    box-sizing: border-box;
     font-size: 17px;
   }
   .rdh-chip__name {

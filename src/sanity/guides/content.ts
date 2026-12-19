@@ -115,7 +115,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open the page or list you want from the menu on the left, or from a button on Home. On a phone, tap `Menu` first.',
+          'Open the page or list you want from the menu on the left, or from a button on Home. On a phone, tap the three lines at the top left first.',
           'Change the words or pictures. Your typing saves itself as a draft as you go.',
           'When it looks right, click `Publish` at the bottom right.',
           'Give it about three minutes. `Your website`, on Home, says "Updating the website" and then "Website up to date".',

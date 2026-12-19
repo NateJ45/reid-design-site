@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comingRows, markerName, wallSrc, wallTiles } from './reid-home';
+import { comingRows, wallSrc, wallTiles } from './reid-home';
 
 const photo = (key: string) => ({ key, url: `https://cdn.sanity.io/${key}.jpg` });
 
@@ -44,14 +44,5 @@ describe('coming up', () => {
       ['Later', 'Goes up'],
       ['Showing now', 'Comes down'],
     ]);
-  });
-});
-
-describe('built-in section names', () => {
-  const list = [{ title: 'Hero', value: 'hero' }];
-  it('reads the label from the field choices, and says nothing it does not know', () => {
-    expect(markerName('hero', list)).toBe('Hero');
-    expect(markerName('gone', list)).toBeUndefined();
-    expect(markerName(undefined, list)).toBeUndefined();
   });
 });

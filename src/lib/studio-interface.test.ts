@@ -4,6 +4,7 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { evaluate, parse } from 'groq-js';
 import {
   DEFAULT_GROUPS,
   editorOn,
@@ -14,11 +15,25 @@ import {
   menuSettings,
   mergeInterface,
   nameLines,
+  nameQuery,
   sectionEditorOn,
   setInterface,
 } from './studio-interface.ts';
 
 afterEach(() => setInterface({}));
+
+describe('the name a document goes by', () => {
+  it("uses the site's own field for a type, and the usual ones for the rest", async () => {
+    const dataset = [
+      { _type: 'photo', image: { alt: 'A red barn' } },
+      { _type: 'page', title: 'Visit' },
+    ];
+    const run = async (names?: Record<string, string>) =>
+      (await evaluate(parse(`*[]{"n": ${nameQuery(names)}}.n`), { dataset })).get();
+    assert.deepEqual(await run({ photo: 'image.alt' }), ['A red barn', 'Visit']);
+    assert.deepEqual(await run(), [null, 'Visit']);
+  });
+});
 
 describe('switches', () => {
   it('everything is on for an empty config', () => {
@@ -58,6 +73,12 @@ describe('the menu', () => {
     assert.deepEqual(all[0].tools, [row, tool('media'), field]);
     const some = groupTools([tool('media')], menu);
     assert.deepEqual(some[0].tools, [tool('media')]);
+  });
+  it('a tool under a name of its own is not repeated under More', () => {
+    const photos = { title: 'Photos', to: { tool: 'media' } };
+    const menu = menuSettings({ menu: { groups: [{ title: 'Work', tools: [photos] }] } });
+    const groups = groupTools([tool('media')], menu);
+    assert.deepEqual(groups, [{ title: 'Work', tools: [photos] }]);
   });
   it('a group can fold, but only when it has a heading to press', () => {
     const groups = groupTools([tool('a'), tool('b')], {

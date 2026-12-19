@@ -15,8 +15,9 @@ stays underneath: `studio-kit.md`. The public site's look: `DESIGN.md`.
   Phones show six photos, three across.
 - **One extra column per table** is what the shared tables allow, so Reviews puts source, stars and town in one, and the
   old sortable review and price tables stay ("Reviews, sort by any column", under Reviews).
-- **Page layouts** have their own screen, "Start a page from a layout" (Pages, or New), because the shared New makes a
-  blank page.
+- **Page layouts** have their own screen, "Start a page from a layout" (Pages, or New). The shared New now asks "start
+  from" for types with more than one starting point as well; the screen stays because it explains each layout.
+- **Not visible on the bench:** the Live preview (it needs a real sign-in) and Vision. Check both signed in.
 - **Comments stay on**, against the shared guide: they are how Staci leaves Nathan a question (OPERATIONS.md, "Field
   comments"). Tasks are off; nothing used them.
 - **The status line stays** under the top bar, beside Home's Your website card.

@@ -60,7 +60,7 @@ export const TOURS: TourDef[] = [
         title: 'The menu has everything',
         short: 'Menu',
         meaning: 'content',
-        body: 'Your photos, prices, reviews, pages and settings each have their own line in the menu. On a phone, tap Menu to open it.',
+        body: 'Your photos, prices, reviews, pages and settings each have their own line in the menu. On a phone, tap the three lines at the top left to open it.',
       },
       {
         anchor: 'tool-presentation',

@@ -63,7 +63,6 @@ import { kitConfig as siteKit } from './src/sanity/kit.config';
 // The frame around the Studio (starter card 241): menu, top bar, Home, tables, editor.
 import { studioInterface } from './src/sanity/interface';
 import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
-import { withMarkerNames } from './src/sanity/interface-reid/markerNames';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcon, brandIcons, typeIcon, withBrandPreviews } from './src/sanity/brandIcons';
 import { TRASH_TYPE } from './src/lib/studio-trash';
@@ -268,9 +267,7 @@ export default defineConfig({
   schema: {
     // Portable Text in the site's fonts (card 116); every document type gets
     // its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(
-      studio.types(withMarkerNames(withEditorTypography(schemaTypes, STUDIO_FONTS))),
-    ),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // Starting layouts. Pages Staci builds start from a page template (the
     // authoring kit, card 109: src/sanity/pageTemplates.ts); `sections` and
     // `fields` are functions so every new page gets fresh _keys. A room story
