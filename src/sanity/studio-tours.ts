@@ -134,31 +134,6 @@ export const TOURS: TourDef[] = [
       },
     ],
   },
-  {
-    id: 'portfolio-photos',
-    title: 'Add portfolio photos',
-    steps: [
-      {
-        anchor: 'home-quick-actions',
-        title: 'Start here',
-        meaning: 'image',
-        body: 'Add portfolio photos opens the list of photos on your Portfolio page.',
-      },
-      {
-        anchor: 'document-form',
-        title: 'Choose your photos',
-        meaning: 'image',
-        goTo: { doc: 'portfolioPage', field: 'gallery' },
-        body: 'Click Choose photos and pick as many as you like, or drop a batch from a folder onto the box. Drag any photo to change its place.',
-      },
-      {
-        anchor: 'publish',
-        title: 'Publish when they look right',
-        meaning: 'publishing',
-        body: 'They appear on the Portfolio within a few minutes. There is nothing to write.',
-      },
-    ],
-  },
 ];
 
 export const WELCOME: WelcomeConfig = {
