@@ -54,6 +54,7 @@ export default defineConfig({
       'src/lib/section-editor.test.ts',
       'src/lib/section-hidden.test.ts',
       'src/lib/section-picker.test.ts',
+      'src/lib/section-lists.test.ts',
     ],
   },
 });
