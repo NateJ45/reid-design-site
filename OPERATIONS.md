@@ -108,16 +108,13 @@ The site has a section visibility system that lets you launch now and finish sec
 
 **Retired 2026-09-30:** the other eight toggles (`showJournal`, `showShop`, `showGiftCertificates`, `showPress`, `showResources`, `showGuides`, `showStyleQuiz`, `showBudgetCalculator`) still exist in the schema as hidden, read-only fields and do nothing. The sections they controlled were removed from the site (never launched); their old URLs 301 in `public/_redirects`.
 
-### Scheduled publishing (for Staci)
+### Publishing later (for Staci)
 
-Since 2026-10-18 a document with a `publishAt` field can publish itself (PORTS.md cards 111 and 114; Releases are off on this Studio, so there is no "Schedule publish" action): (Room stories, the first user, were retired 2026-11-04.)
+Nothing on this site publishes by itself (starter card 247 removed "Publish automatically at"; GitHub ran that job about every 8 hours, not every half hour, so the time meant little). To publish something later, leave it a draft and press **Publish** on the day. A notice or banner can still carry **Show from** and an end date: the website reads those, and they take effect at the next rebuild. `scheduledDrafts: { enabled: false }` in `sanity.config.ts` keeps Sanity's paid Schedule Publish button hidden. The `SANITY_API_WRITE_TOKEN` secret stays: "put it back the way it was" (`restore-doc.yml`) uses it. `scripts/lib/restore-doc.mjs` still drops an old `publishAt` from a backup, since old backups can hold one.
 
-1. Finish the document but do not click Publish.
-2. Open **Publishing** at the foot of the form and set **Publish automatically at**.
-3. It shows under **Coming up** on the Studio's Home until then.
-4. `.github/workflows/publish-due.yml` runs every half hour, publishes any draft whose time has passed (`scripts/publish-due.mjs`, PORTABLE), and the Sanity publish webhook rebuilds the site (the job also calls `CF_DEPLOY_HOOK_URL` when that secret exists).
+### One bad entry cannot stop the site updating (starter card 245)
 
-**Needs the `SANITY_API_WRITE_TOKEN` repo secret** (a Sanity token with the Editor role; not `SANITY_AUTH_TOKEN`, which is the backup's READ token). Until it exists the job warns and skips, and Coming up items wait. Only `project` carries the field; add `publishAtField()` (`src/sanity/schemaTypes/_publishAt.ts`) to another type to schedule it too. By hand: `node scripts/publish-due.mjs` prints the queue (dry); `--apply` on production also needs `NCS_PRODUCTION_WRITE=yes`. The script skips the Studio's validation, so a scheduled story still holding a [bracketed] prompt WOULD publish: the guide tells Staci to finish it first.
+Every web address field uses `addressRule()` (`src/sanity/addressRule.ts`): small letters, numbers and dashes. An address already live that breaks the rule only warns, so the page still publishes. The Redirect form and the redirect the Studio files when an address is renamed share `src/lib/web-address.ts`. The build leaves out any redirect or address it cannot ship and names it in the build log; the Checkup says the same (`studio-checkup-addresses.ts`). The last step of `npm run build` is `scripts/check-deploy-files.mjs`, which takes out any line of `_redirects` or `_headers` that Cloudflare would refuse. `npm run test:awkward` builds the site once from deliberately odd content (CI runs it at the end of the Static checks job); `-- --only <type>` narrows a failure to one document type.
 
 ### Field comments
 

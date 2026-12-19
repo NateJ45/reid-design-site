@@ -2,6 +2,13 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-19: The Studio keeps your place, one bad entry cannot stop the site, and nothing publishes by itself (starter cards 244 to 247)
+
+- **Card 244:** a menu link goes back to where you last were in that tool, screens fade instead of jumping, there is one title and one Publish, a card after Publish (Saved, Building, Live), and small pictures of pages in the tables and the command palette. The pictures are a same-origin frame; `public/_headers` already sends `frame-ancestors 'self'` and no `X-Frame-Options`. Switch: `pictures: false` in `studioInterface.config.ts`.
+- **Card 245:** `addressRule()` on the page, room story and service address fields; the Redirect form and the build share `src/lib/web-address.ts`; the build names and leaves out a redirect it cannot ship; `check-deploy-files.mjs` is the last build step; `npm run test:awkward` builds from odd content and runs in CI. `src/lib/redirect-spaces.ts`, its test and `schemaTypes/_slugRule.ts` are gone: these replace them. The Checkup names what the build left out.
+- **Card 246:** `pageTitle()` and `firstText()` (`src/lib/page-title.ts`) in `BaseLayout.astro` and the page templates, so an entry with no title gives the site's name instead of stopping the build. Every guide says "the three dots at the bottom right", never "beside Publish". The two real pictures of the old Studio (`publish-button`, `publish-menu` in `guides/shots.ts`) still show the old layout; they need retaking. `phoneGuides()` now takes this site's section name, so the widened guide type and the `.map()` that renamed the sections are gone.
+- **Card 247:** "Publish automatically at" is gone: the field on room stories, `_publishAt.ts`, `scripts/publish-due.mjs`, `publish-due.yml`, the guide wording and the Home and status-pill parts. The `publishing` fieldset stays on `project` (the date lives in it). Studio links to the website use the browser's own address, then `site.url`, never the workers.dev address (`src/sanity/urls.ts`, `studio-site-url.test.ts`).
+
 ## 2026-12-19: The Site Guide is a wiki, and every page is rewritten (starter cards 242 and 243)
 
 - The Site Guide has the family's wiki layout: contents beside the page, search through every word, fold-outs, tables and links between pages. Shared and PORTABLE: `src/sanity/kit/guide/`, `src/lib/guide-wiki.ts`, `src/lib/studio-words.ts`. How to write a page: `docs/agent/studio-guides.md`.

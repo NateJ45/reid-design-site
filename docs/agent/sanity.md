@@ -367,8 +367,8 @@ lives, and the rule that makes it safe:
 - **Releases off.** `releases: { enabled: false }` in `sanity.config.ts`. One editor,
   one publish model.
 - **Scheduled Drafts off.** `scheduledDrafts: { enabled: false }` beside it: on the
-  Sanity free plan that tool only shows "Upgrade to unlock". Timing is the site's own
-  "Publish automatically at" field (publish-due).
+  Sanity free plan that tool only shows "Upgrade to unlock". Nothing publishes by itself
+  (card 247): to publish later, leave the page a draft and press Publish on the day.
 
 ### The authoring kit: templates, saved and synced sections, press (added 2026-10-18)
 
