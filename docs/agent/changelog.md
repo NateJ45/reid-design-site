@@ -12,7 +12,8 @@
 - This site's choices: `src/sanity/studioInterface.config.ts` and `src/sanity/interface-reid/` (menu head, photo wall, What clients see, Coming up, Start a page). Shared and PORTABLE: `src/sanity/interface/`, the `studio-*` files in `src/lib/`, `tools/studio-bench/`.
 - Sanity's Tasks are off. Comments stay on, because OPERATIONS.md tells Staci to use them.
 - Follow-up the same day: the starter's next round of shared fixes (names stay readable beside the Live preview, the phone menu button has a name), and on small laptops the search box gives way instead of sliding under "Drafts" (`reid.css`).
-- "Add a section" offers the blocks it always did on every page: `src/lib/section-lists.test.ts` pins that, and that the Site Guide uses the names the window shows.
+- "Add a section" offers the blocks it always did on every page: `src/lib/reid-section-lists.test.ts` pins that, and that the Site Guide uses the names the window shows.
+- Second shared update (starter #354): Copy and Paste of sections are back, a full saved section (12) stops offering more, and field labels and help text use the Studio's own type and inks.
 - Site Guide, tours and What's new reworded for the menu. Design, and what differs from it: `docs/agent/studio-design.md`.
 
 ## 2026-12-06: Conversion pass (Contact, Home prices, About reviews)

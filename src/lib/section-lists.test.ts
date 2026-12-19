@@ -1,145 +1,112 @@
-// =============================================================================
-// What "Add a section" offers on each page, pinned
-// =============================================================================
-// The Studio's interface (src/sanity/interface/, PORTABLE) swaps its own input
-// onto every sections list. On another site that swap put back blocks hidden on
-// purpose and skipped a page. This checks the finished lists here: same blocks,
-// same page rules, nothing skipped, and guides that name what the window shows.
-// =============================================================================
-import { beforeAll, describe, expect, it } from 'vitest';
-import { schemaTypes } from '../sanity/schemaTypes';
-import { SECTION_INSERT_MENU } from '../sanity/schemaTypes/sections';
-import { studioInterfaceConfig } from '../sanity/studioInterface.config';
-import { withSectionEditor } from '../sanity/interface/sectionEditor';
-import { PageBuilderInput } from '../sanity/interface/sectionPicker/PageBuilderInput';
-import { withSectionLists } from '../sanity/interface/sectionPicker/withSectionLists';
-import { guides } from '../sanity/guides/content';
-import { describeSection, sectionThumbnailPath } from './section-picker';
-import { setInterface } from './studio-interface';
+// PORTABLE: canonical copy - ncs-astro-sanity-starter is the library of record for this file
+// Tests for section-lists.ts. Run: npm run test:unit
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  listMax,
+  offeredSections,
+  pasteRefusal,
+  sectionListTest,
+  sectionTypeNames,
+  type ListField,
+} from './section-lists.ts';
 
-interface FieldDef {
-  name: string;
-  type?: string;
-  of?: { type: string }[];
-  options?: { insertMenu?: unknown };
-  components?: { input?: unknown };
-  validation?: unknown;
-  hidden?: unknown;
-  readOnly?: unknown;
-}
-interface TypeDef {
-  name: string;
-  title?: string;
-  fields?: FieldDef[];
-}
+const list = (name: string, ...of: string[]): ListField => ({
+  name,
+  type: 'array',
+  of: of.map((type) => ({ type })),
+});
+const page = { fields: [list('pageBuilder', 'heroSection', 'quoteSection')] };
 
-/** The general blocks, by hand on purpose: adding or hiding one should be a decision. */
-const LIBRARY = [
-  'heroSection',
-  'richTextSection',
-  'imageTextSection',
-  'gallerySection',
-  'quoteSection',
-  'statSection',
-  'ctaBandSection',
-  'videoSection',
-  'spacerSection',
-  'instagramSection',
-  'pressSection',
-  'columnsSection',
-  'buttonRowSection',
-  'photoSection',
-  'accordionSection',
-  'tabsSection',
-  'noticeSection',
-  'timelineSection',
-  'letterSection',
-  'photoCardsSection',
-  'contactCardSection',
-  'stepsRailSection',
-  'hubSection',
-].sort();
-const PAGE = [...LIBRARY, 'syncedSection'].sort();
-const withMarker = (marker: string) => [...PAGE, marker].sort();
-
-const EXPECTED: Record<string, string[]> = {
-  'page.pageBuilder': PAGE,
-  'homePage.pageBuilder': withMarker('homeSectionMarker'),
-  'aboutPage.pageBuilder': withMarker('aboutSectionMarker'),
-  'servicesPage.pageBuilder': withMarker('servicesSectionMarker'),
-  'processPage.pageBuilder': withMarker('processSectionMarker'),
-  'eDesignPage.pageBuilder': withMarker('eDesignSectionMarker'),
-  'faqPage.additionalSections': PAGE,
-  'contactPage.additionalSections': PAGE,
-  'privacyPage.additionalSections': PAGE,
-  'portfolioPage.additionalSections': PAGE, // retired: hidden and read-only
-  'sectionPreset.section': LIBRARY, // never a built-in part or a synced section
-};
-
-const before = schemaTypes as unknown as TypeDef[];
-let after: TypeDef[] = [];
-beforeAll(() => {
-  setInterface(studioInterfaceConfig);
-  after = withSectionLists(withSectionEditor(before));
+test('a list that takes a ...Section type is a sections list', () => {
+  const is = sectionListTest([page]);
+  assert.ok(is(page.fields[0]));
+  assert.ok(!is(list('tags', 'string')));
+  assert.ok(!is({ name: 'title', type: 'string' }));
 });
 
-const field = (types: TypeDef[], key: string): FieldDef => {
-  const [type, name] = key.split('.');
-  return types.find((t) => t.name === type)!.fields!.find((f) => f.name === name)!;
-};
-
-describe('the sections lists', () => {
-  it('are all known, and none is skipped by the shared input', () => {
-    const swapped = after.flatMap((t) =>
-      (t.fields ?? [])
-        .filter((f) => f.components?.input === PageBuilderInput)
-        .map((f) => `${t.name}.${f.name}`),
-    );
-    expect(swapped.sort()).toEqual(Object.keys(EXPECTED).sort());
-  });
-
-  it.each(Object.entries(EXPECTED))('%s offers the same blocks', (key, blocks) => {
-    expect(
-      field(after, key)
-        .of!.map((m) => m.type)
-        .sort(),
-    ).toEqual(blocks);
-  });
-
-  it.each(Object.keys(EXPECTED))('%s keeps its groups, rules and hiding', (key) => {
-    const was = field(before, key);
-    const now = field(after, key);
-    expect(now.options?.insertMenu).toBe(SECTION_INSERT_MENU);
-    expect(was.validation).toBeTypeOf('function');
-    expect(now.validation).toBe(was.validation);
-    expect(now.hidden).toBe(was.hidden);
-    expect(now.readOnly).toBe(was.readOnly);
-  });
-
-  it('leaves the retired Portfolio list hidden', () => {
-    expect(field(after, 'portfolioPage.additionalSections').hidden).toBe(true);
-  });
+test('the same field on another page counts, whatever its blocks are called', () => {
+  const about = list('pageBuilder', 'aboutIntro', 'aboutTeam');
+  assert.ok(sectionListTest([page, { fields: [about] }])(about));
+  assert.ok(!sectionListTest([{ fields: [about] }])(about), 'nothing to go by');
+  assert.ok(sectionListTest([{ fields: [about] }], ['pageBuilder'])(about), 'the site names it');
 });
 
-describe('the words and pictures', () => {
-  it('asks for no picture of a built-in part', () => {
-    expect(sectionThumbnailPath('homeSectionMarker')).toBeUndefined();
-    expect(sectionThumbnailPath('heroSection')).toBe('/section-thumbnails/heroSection.jpg');
-  });
+test('a same-named list of something else is left alone', () => {
+  const is = sectionListTest([page]);
+  for (const other of ['block', 'object', 'reference', 'image'])
+    assert.ok(!is(list('pageBuilder', 'aboutIntro', other)), other);
+  assert.ok(!is({ name: 'pageBuilder', type: 'array', of: [] }));
+});
 
-  it('match the Site Guide', () => {
-    const guide = JSON.stringify(guides.find((g) => g.slug === 'section-kinds'));
-    // Not in that guide: a spacer, and the two that fill themselves from elsewhere.
-    const elsewhere = ['spacerSection', 'instagramSection', 'pressSection'];
-    for (const type of LIBRARY.filter((t) => !elsewhere.includes(t))) {
-      const name = describeSection(type, before.find((t) => t.name === type)?.title).name;
-      expect(guide, type).toContain('`' + name + '`');
-    }
-  });
+test('a block in a sections list is a section type, whatever it is called', () => {
+  const about = {
+    name: 'aboutPage',
+    type: 'document',
+    fields: [list('pageBuilder', 'aboutIntro')],
+  };
+  const loose = { name: 'mapSection', type: 'object', fields: [] };
+  assert.deepEqual([...sectionTypeNames([page, about, loose])].sort(), [
+    'aboutIntro',
+    'heroSection',
+    'mapSection',
+    'quoteSection',
+  ]);
+});
 
-  it('never send Staci to a button the Studio no longer has', () => {
-    const all = JSON.stringify(guides);
-    expect(all).not.toContain('Insert a saved section');
-    expect(all).not.toMatch(/`Add item`[^"]*section/);
+test("the site's limit cuts the offer and never adds to it", () => {
+  const all = ['heroSection', 'quoteSection', 'mapSection'];
+  const at = { type: 'page', id: 'x', slug: 'visit', list: 'pageBuilder', present: ['mapSection'] };
+  assert.deepEqual(offeredSections(all, at), all);
+  assert.deepEqual(
+    offeredSections(all, at, () => undefined),
+    all,
+  );
+  assert.deepEqual(
+    offeredSections(all, at, (p) => (p.slug === 'visit' ? ['quoteSection', 'notHere'] : undefined)),
+    ['quoteSection'],
+  );
+  assert.deepEqual(
+    offeredSections(all, at, () => []),
+    [],
+  );
+});
+
+test("a list's maximum comes from its schema", () => {
+  const rule = (flag: string, constraint: unknown) => ({ _rules: [{ flag, constraint }] });
+  assert.equal(listMax({ validation: [rule('min', 1), rule('max', 12)] }), 12);
+  assert.equal(listMax({ validation: rule('max', 3) }), 3);
+  for (const none of [undefined, {}, { validation: () => null }, { validation: [rule('min', 1)] }])
+    assert.equal(listMax(none), undefined);
+});
+
+test('a paste follows the limit', () => {
+  const to = { list: 'pageBuilder', allowed: ['quoteSection'], present: ['mapSection'], max: 2 };
+  const add = (...types: string[]) => [
+    { type: 'setIfMissing', path: ['pageBuilder'], value: [] },
+    {
+      type: 'insert',
+      path: ['pageBuilder[-1]'],
+      position: 'after',
+      items: types.map((_type) => ({ _type })),
+    },
+  ];
+  assert.equal(pasteRefusal(add('quoteSection'), to), null);
+  assert.deepEqual(pasteRefusal(add('mapSection'), to), { types: ['mapSection'] });
+  assert.deepEqual(pasteRefusal(add('quoteSection', 'quoteSection'), to), { full: 2 });
+  assert.equal(pasteRefusal(add('mapSection'), { ...to, list: 'other' }), null);
+});
+
+test('pasting a whole list or page may keep what is already there', () => {
+  const to = { list: 'pageBuilder', allowed: ['quoteSection'], present: ['mapSection'] };
+  const value = [{ _type: 'mapSection' }, { _type: 'quoteSection' }];
+  assert.equal(pasteRefusal([{ type: 'set', path: ['pageBuilder'], value }], to), null);
+  assert.equal(pasteRefusal([{ type: 'set', path: [], value: { pageBuilder: value } }], to), null);
+  const hero = [{ _type: 'heroSection' }];
+  assert.deepEqual(pasteRefusal([{ type: 'set', path: [], value: { pageBuilder: hero } }], to), {
+    types: ['heroSection'],
   });
+  // A paste inside one section is not ours to judge.
+  const inside = { type: 'set', path: ['pageBuilder', { _key: 'a' }, 'title'], value: 'x' };
+  assert.equal(pasteRefusal([inside], to), null);
 });
