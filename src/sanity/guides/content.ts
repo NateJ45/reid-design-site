@@ -58,7 +58,8 @@ export type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
 
 export interface Guide {
   slug: string;
-  category: GuideCategory;
+  /** The last two are the starter's own names, in the shared phoneGuides.ts; mapped to ours below. */
+  category: GuideCategory | 'Pictures' | 'Housekeeping';
   title: string;
   /** A meaning from the icon registry, or an old guide icon name (the kit maps both). */
   icon: string;
@@ -1993,6 +1994,7 @@ export const guides: Guide[] = [
         kind: 'p',
         text: 'Click the three dots beside the lower `Publish` and choose `Undo last change`, as many times as you need. `Redo` puts it back.',
       },
+      { kind: 'shot', key: 'publish-menu' },
       { kind: 'h', text: 'Everything since you last published' },
       {
         kind: 'p',
