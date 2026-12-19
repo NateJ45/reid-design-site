@@ -1,0 +1,10 @@
+{
+  "reviews": "structure/content;testimonial",
+  "services": "structure/content;pricing;service",
+  "pages": "structure/pages;page",
+  "layouts": "structure/pages;page-layouts",
+  "photos": "structure/portfolioPage",
+  "homepage": "structure/pages;homePage",
+  "quick": "quick-update",
+  "business": "structure/start-here;studioNotes"
+}

@@ -10,7 +10,7 @@
 //
 // Anchors: kit hooks ('home-banner', 'home-quick-actions', 'home-this-week',
 // 'home-is-it-live', 'home-help', 'quick-list', 'guide-index', ...), a Quick
-// update tile ('quick:<form id>'), Sanity's own UI ('tool:<tool name>',
+// update tile ('quick:<form id>'), a menu row ('tool-<tool name>'), Sanity's own UI (
 // 'publish', 'document-form', 'pane:list', ...) or 'css:<selector>'. No anchor:
 // the popover sits in the middle. Full list: docs/agent/studio-kit.md,
 // "Spotlight tours".
@@ -49,21 +49,21 @@ export const TOURS: TourDef[] = [
         body: 'A short list that keeps inquiries coming. Some jobs check themselves; the rest you check by hand, and it starts fresh every Monday.',
       },
       {
-        anchor: 'tool:quick-update',
+        anchor: 'tool-quick-update',
         title: 'Quick update is for your phone',
         short: 'Phone',
         meaning: 'quickUpdate',
         body: 'Reviews, notices, press, questions, your rating and your availability, each in under a minute between clients.',
       },
       {
-        anchor: 'tool:structure',
-        title: 'Content is where you edit',
-        short: 'Content',
+        anchor: 'shell-rail',
+        title: 'The menu has everything',
+        short: 'Menu',
         meaning: 'content',
-        body: 'Every page, price and review lives in Content, with your portfolio photos first.',
+        body: 'Your photos, prices, reviews, pages and settings each have their own line in the menu. On a phone, tap the three lines at the top left to open it.',
       },
       {
-        anchor: 'tool:presentation',
+        anchor: 'tool-presentation',
         title: 'Live preview shows the real page',
         short: 'Preview',
         meaning: 'preview',
@@ -97,15 +97,15 @@ export const TOURS: TourDef[] = [
       },
       {
         anchor: 'home-is-it-live',
-        title: 'Is it live?',
+        title: 'Your website',
         meaning: 'publishing',
         body: 'After you publish, this says when the website has caught up, usually within a few minutes.',
       },
       {
         anchor: 'home-fix-it',
-        title: 'Fix-it list',
+        title: 'Needs you',
         meaning: 'checkup',
-        body: 'Anything the Checkup found, by name, with an Edit button that opens the right box.',
+        body: 'Drafts you have not published and anything the Checkup found, each with a button that opens the right box.',
       },
     ],
   },
@@ -172,6 +172,19 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'A new look, with your photos first',
+    items: [
+      'Home opens with the photos on your Portfolio, then what clients see: your prices, your Google rating and your availability. Click any of them to change it.',
+      'One menu holds everything: photos, prices, reviews, press, questions, announcements and pages each have their own line.',
+      'Reviews, press, questions and announcements are lists you can search and sort, and you can change several at once.',
+      'Needs you, on Home, gathers unfinished drafts and anything the Checkup found.',
+      'New, at the top of every screen, starts a review, an announcement, a press mention, a question or a page.',
+      'Nothing on the website itself changed, and everything you used before is still here.',
+    ],
+    tour: 'first-run',
+  },
   {
     date: '2026-11-04',
     title: 'Your Portfolio is now just your photos',

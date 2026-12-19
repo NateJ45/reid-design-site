@@ -115,10 +115,10 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open the page or list you want from `Content` in the top bar, or from a button on Home.',
+          'Open the page or list you want from the menu on the left, or from a button on Home. On a phone, tap the three lines at the top left first.',
           'Change the words or pictures. Your typing saves itself as a draft as you go.',
           'When it looks right, click `Publish` at the bottom right.',
-          'Give it about three minutes. The line under the top bar says "Updating the website" and then "Website up to date".',
+          'Give it about three minutes. `Your website`, on Home, says "Updating the website" and then "Website up to date".',
         ],
       },
       {
@@ -143,12 +143,14 @@ export const guides: Guide[] = [
         items: [
           '**The big buttons**: your most common jobs, one click each. Add portfolio photos, change a price, add a review, update your Google rating.',
           '**This week**: a short list of the jobs that keep inquiries coming. Some check themselves when the Studio can see they are done; the rest you check by hand, and the list starts fresh every Monday.',
-          '**Is it live?**: whether your last Publish has reached the website yet.',
-          '**Fix-it list**: anything the Checkup found, by name, with an `Edit` button that opens the right box.',
-          '**Coming up**: anything set to publish itself on a day you picked.',
-          '**Pick up where you left off**: drafts you started and have not published.',
+          '**On your Portfolio**: the photos on your Portfolio page, in their order. Click any of them to change the list.',
+          '**What clients see**: your services and prices, your Google rating, how many reviews are showing, and your availability. Click any of them to change it.',
+          '**Needs you**: drafts you started and have not published, and anything the Checkup found, each with a button that opens the right box.',
+          '**Your website**: whether your last Publish has reached the website yet.',
+          '**Coming up**: announcements about to go up or come down. It only shows when there is one.',
+          '**Recent edits**: the last things anyone changed, so you can pick up where you left off.',
           '**Visitors**: how many people came to the website this week, which pages they read, and how they found you.',
-          '**Your pages**: every page and list on the website, one click away.',
+          '**The menu**: every page and list on the website, one click away.',
         ],
       },
       { kind: 'shot', key: 'home-overview' },
@@ -158,13 +160,13 @@ export const guides: Guide[] = [
         title: 'Visitors says "not set up yet"?',
         text: 'The visitor numbers need a setting only Nathan can add. Nothing else is affected.',
       },
-      { kind: 'seealso', items: ['The line under the top bar', 'Help for this page'] },
+      { kind: 'seealso', items: ['Is my change on the website yet?', 'Help for this page'] },
     ],
   },
   {
     slug: 'website-status',
     category: 'Start here',
-    title: 'The line under the top bar',
+    title: 'Is my change on the website yet?',
     icon: 'activity',
     lead: 'It tells you whether the website has caught up with you.',
     diy: 'self',
@@ -180,8 +182,8 @@ export const guides: Guide[] = [
       {
         kind: 'callout',
         tone: 'default',
-        title: 'No line at all?',
-        text: 'Then the Studio could not ask the website when it was last built. Your edits are still safe; it only means the line has nothing to report.',
+        title: 'It cannot say?',
+        text: 'Then the Studio could not ask the website when it was last built. Your edits are still safe.',
       },
     ],
   },
@@ -302,7 +304,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Click `Live preview` in the top bar.',
+          'Click `Live preview` in the menu.',
           'Pick the page from the list on the left. The real page appears beside it.',
           'Click any words on the page to jump to the box that holds them.',
           'Type. The page updates as you go.',
@@ -312,7 +314,7 @@ export const guides: Guide[] = [
       { kind: 'shot', key: 'publish-button' },
       {
         kind: 'p',
-        text: 'You can also open a page from `Content`, then `Pages`, and edit the boxes directly. Every page has its own boxes in the order the page shows them.',
+        text: 'You can also open a page from `Pages` in the menu, and edit the boxes directly. Every page has its own boxes in the order the page shows them.',
       },
       {
         kind: 'callout',
@@ -463,7 +465,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Content`, then `Pages`, then `Pages you build`, and click `+`.',
+          'Click `New` at the top, then `Page, from a layout`.',
           'Pick a starting point: `Service page`, `Town page`, `Seasonal styling offer`, `What happens at a consultation`, `Project spotlight`, `Questions page`, `Simple page` or `Blank page`. A ready-made one arrives with its sections in place and every piece of text in [square brackets] saying what to write.',
           'Type the page title, then click `Generate` beside the web address.',
           'Replace every bracket, including the ones in the `SEO` tab, and add your photos.',
@@ -534,7 +536,7 @@ export const guides: Guide[] = [
           'Open the page that has the section you like.',
           'Click the small arrow beside `Publish` and choose `Save a section as preset...`.',
           'Check the section (or several that go together), give it a name, and save.',
-          'It is kept under `Content`, then `Pages`, then `Saved sections`.',
+          'It is kept under `Pages` in the menu, then `Saved sections`.',
         ],
       },
       { kind: 'h', text: 'Add it to another page' },
@@ -571,7 +573,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Add the saved section to each page with `Insert a saved section`, then `Add synced`.',
-          'To change it, open `Content`, then `Pages`, then `Saved sections`, change it, and click `Publish`.',
+          'To change it, open `Pages` in the menu, then `Saved sections`, change it, and click `Publish`.',
           'Every page that shows it updates with the next website update.',
         ],
       },
@@ -652,7 +654,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Content`, then `Announcements`, and click `+`. Or on your phone, use `Quick update`, then `Post a notice`.',
+          'Click `Announcements` in the menu, then `New announcement`. Or on your phone, use `Quick update`, then `Post a notice`.',
           'Give it a name for you only, like "Booking for spring".',
           'Write the message, one or two short sentences.',
           'Pick `Bar across the top` or `Popup window`, and a look: calm, warm or urgent.',
@@ -701,7 +703,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Content`, then `Pages`, then `About`.',
+          'Click `Pages` in the menu, then `About`.',
           'Scroll to the personal section: `Currently`, `Rapid fire`, `Favorite local spots`, `Beyond design` and a candid photo.',
           'Fill in whatever feels right and leave the rest empty.',
           'The section stays hidden until `Personal section headline` has words in it, so nothing shows half finished.',
@@ -728,7 +730,7 @@ export const guides: Guide[] = [
       },
       {
         kind: 'p',
-        text: 'The forwards are listed under `Content`, `Pages`, `Redirects (old links)`. Add one by hand for an address that never existed here, like an old Squarespace link someone still shares.',
+        text: 'The forwards are listed under `Pages` in the menu, then `Redirects (old links)`. Add one by hand for an address that never existed here, like an old Squarespace link someone still shares.',
       },
       {
         kind: 'callout',
@@ -843,7 +845,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'On Home, click `Change a price`. Or open `Content`, then `Prices, reviews and lists`, then `Services and prices`.',
+          'On Home, click `Change a price`. Or click `Services and prices` in the menu.',
           'Click the service.',
           'Change `Price display`, exactly as clients should read it. Start it with "Starting at" when the price can go up with the size of the job.',
           'Change `Internal price (number)` to match: it feeds the price Google sees.',
@@ -914,7 +916,7 @@ export const guides: Guide[] = [
       {
         kind: 'bullets',
         items: [
-          'To put a favorite review forward, open it from `Content`, then `Prices, reviews and lists`, then `Reviews`, and check `Featured`.',
+          'To put a favorite review forward, open it from `Reviews` in the menu, and check `Featured`.',
           'To keep one off the website without deleting it, check `Hide on the website`.',
           'A review added from your phone is not featured. Open it in the full editor to change that, or to add the link to the review on Google.',
         ],
@@ -934,7 +936,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'On your phone, use `Quick update`, then `Add a press mention`. At your desk, open `Content`, then `Prices, reviews and lists`, then `Press`, and click `+`.',
+          'On your phone, use `Quick update`, then `Add a press mention`. At your desk, click `Press` in the menu, then `New press mention`.',
           'Type where it appeared, like "Indianapolis Monthly", and the date it came out.',
           'Paste the link if it is online, and a short line they wrote about you, exactly as written, if there is one.',
           'Click `Publish` (on your phone, `Put it on the website`). Want to add their logo? Open it in the full editor on your laptop.',
@@ -958,7 +960,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Just the availability line? On your phone, use `Quick update`, then `Change your availability`.',
-          'For everything else, open `Content`, then `Prices, reviews and lists`, then `Business info (areas, travel, availability)`.',
+          'For everything else, click `Business info` in the menu.',
           'Change `Availability status`, like "Booking for spring 2027".',
           'Add or remove a town under `Service areas`, or change a travel fee.',
           'Click `Publish`. Contact, Services, the footer and what Google reads all update together.',
@@ -995,7 +997,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Content`, then `Pages`, then `Contact`, and click the `Scheduling` tab.',
+          'Click `Pages` in the menu, then `Contact`, and click the `Scheduling` tab.',
           'Paste the new link into `Scheduling link (Calendly)`, or change the words beside it in `Scheduling link label`.',
           'Leave `Availability note override` empty unless Contact should say something different from the rest of the website.',
           'Click `Publish`.',
@@ -1051,7 +1053,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'On your phone, use `Quick update`, then `Add a question`. At your desk, open `Content`, then `Prices, reviews and lists`, then `Questions and answers`, and click `+`.',
+          'On your phone, use `Quick update`, then `Add a question`. At your desk, click `Questions and answers` in the menu, then `New question`.',
           'Type the question the way a client would ask it.',
           'Write the answer in a few short sentences. An empty line starts a new paragraph.',
           'Pick its group: Getting Started, Pricing & Cost, The Process, Logistics or Service Area.',
@@ -1114,7 +1116,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Content`, then `Pages`, then `Home`, and find `Hero images`.',
+          'Click `Pages` in the menu, then `Home`, and find `Hero images`.',
           'One photo shows as a still. Two or more fade slowly into each other.',
           'Drag your strongest photo to the top: it is the one every visitor sees first.',
           'Click `Publish`.',
@@ -1206,7 +1208,7 @@ export const guides: Guide[] = [
         items: [
           'In a service, review or question, click the small arrow beside `Publish` and choose `Move to Trash`.',
           'It leaves the website at the next update.',
-          'Changed your mind? Open `Content`, then `Trash (bring things back)`, click it, and choose `Bring it back`.',
+          'Changed your mind? Click `Trash` in the menu, open the thing, and choose `Bring it back`.',
         ],
       },
       {
@@ -1250,7 +1252,7 @@ export const guides: Guide[] = [
       {
         kind: 'bullets',
         items: [
-          'Open `Checkup` in the top bar and work down "Needs doing".',
+          'Open `Checkup` in the menu and work down "Needs doing".',
           'Take down announcements whose dates have passed.',
           'Check your Google rating and availability line still say the right thing.',
           'Look at Pick up where you left off on Home: publish or discard old drafts.',

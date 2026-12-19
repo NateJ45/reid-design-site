@@ -3,6 +3,7 @@
 Written 2026-10-19. This is the map from the studio owner's real jobs to the Studio surface that serves each one, so
 Quick update, Home, the Site Guide and the tours all cover the same list. Change it when a job appears or goes away,
 in the same commit as the Studio change. Kit reference: `docs/agent/studio-kit.md`; settings: `src/sanity/kit.config.ts`.
+The look and layout (the new interface, live since 2026-12-19): `docs/agent/studio-design.md`.
 
 ## Who edits
 
@@ -23,7 +24,7 @@ once it is looked up), Nathan the full Studio.
 | Add a review that came in                                   | Phone                                  | Quick update, "Add a review"; Home big button                                             | `add-review`                                                |
 | Put up or take down a notice ("Booking for March")          | Phone                                  | Quick update, "Post a notice"; Announcements list                                         | `announcement`                                              |
 | Work on a room story (photos, the brief, her design call)   | Laptop                                 | Home big button "Start a room story"; Content, Room stories; Coming up for scheduled ones | `first-room-story`, `room-story-photos`, `schedule-a-story` |
-| See whether the last change is live; clear the Checkup      | Either                                 | Home, Is it live?, Fix-it list; This week ticks "Checkup is clear" by itself              | `website-status`, `check-page`                              |
+| See whether the last change is live; clear the Checkup      | Either                                 | Home, Your website, Needs you; This week ticks "Checkup is clear" by itself               | `website-status`, `check-page`                              |
 
 ## Monthly and when it happens
 
