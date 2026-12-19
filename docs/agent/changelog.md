@@ -2,6 +2,10 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-19: Footer tagline in the Live preview
+
+- The footer split its tagline on spaces while the preview's hidden edit data was still attached. `\s` matches U+FEFF, one of the characters that data is made of, so it was shredded: the console logged "Failed to decode stega" and the italic words were lost in the preview (older than the new Studio: 2026-09-30). `src/lib/tagline.ts` splits the clean words and puts the data back whole. The live site is unchanged.
+
 ## 2026-12-19: The Studio's new interface (starter card 241)
 
 - The Studio has the family's new frame: one grouped menu, a light top bar with search and New, a Home led by the Portfolio's photos, searchable tables, and an editor with settings beside the words. The public pages did not change.
