@@ -93,12 +93,13 @@ test.describe('wayfinding', () => {
     expect(await fits()).toBe(true);
   });
 
-  test('a page with nothing set carries none of it', async ({ page }) => {
+  test('a real page carries only what is set', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/about/', { waitUntil: 'load' });
     await expect(page.locator('nav[aria-label="Where next"]')).toHaveCount(0);
     await expect(page.locator('div[data-action-bar]')).toHaveCount(0);
     await expect(page.locator('footer.ftr .ftr__addr')).toHaveCount(0);
-    await expect(page.locator('footer.ftr .ftr__hours')).toHaveCount(0);
+    // Hours are set on the real site ("By appointment"), so only the unset rows are checked here.
+    await expect(page.locator('footer.ftr .ftr__hours')).toContainText('By appointment');
   });
 });
