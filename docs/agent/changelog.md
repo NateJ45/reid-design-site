@@ -2,6 +2,10 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-19: Fewer false warnings in the Checkup (starter PORTS.md card 248)
+
+- The Checkup and "Before you publish" treated a type the Checkup skips (`checkup.ignoreTypes`) as not there, so a link to one read as broken, and "redirect not in use" could never show. Both now look links up among everything published.
+
 ## 2026-12-19: The Studio keeps your place, one bad entry cannot stop the site, and nothing publishes by itself (starter cards 244 to 247)
 
 - **Card 244:** a menu link goes back to where you last were in that tool, screens fade instead of jumping, there is one title and one Publish, a card after Publish (Saved, Building, Live), and small pictures of pages in the tables and the command palette. The pictures are a same-origin frame; `public/_headers` already sends `frame-ancestors 'self'` and no `X-Frame-Options`. Switch: `pictures: false` in `studioInterface.config.ts`.
