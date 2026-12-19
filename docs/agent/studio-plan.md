@@ -3,6 +3,7 @@
 Written 2026-10-19. This is the map from the studio owner's real jobs to the Studio surface that serves each one, so
 Quick update, Home, the Site Guide and the tours all cover the same list. Change it when a job appears or goes away,
 in the same commit as the Studio change. Kit reference: `docs/agent/studio-kit.md`; settings: `src/sanity/kit.config.ts`.
+The look and layout planned for the new interface (2026-12-18, not built yet): `docs/agent/studio-design.md`.
 
 ## Who edits
 

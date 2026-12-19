@@ -14,6 +14,10 @@ items to "Recently closed" with a date, and prune that section when it grows.
 
 ## Open, needs a human (Nathan)
 
+### From 2026-12-18: the new Studio interface
+
+- [ ] **Designed, not built**: `docs/agent/studio-design.md`. Waits for the starter's shared Studio code (grouped menu, tables, focused editor), then this site fills in its config.
+
 ### From 2026-11-04: the Portfolio is a gallery
 
 Staci wants a plain gallery with no commentary, so room stories are retired and the Portfolio is one list of photos (`portfolioPage.gallery`).
