@@ -2,9 +2,8 @@
 // Project-story narrative, not room-type categorization.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { slugRule } from './_slugRule';
+import { addressRule } from '../addressRule';
 import { orderRankField } from '@sanity/orderable-document-list';
-import { publishAtField } from './_publishAt';
 
 // A "+ New room story" starts with [bracketed] writing prompts (src/sanity/
 // templates.ts). These checks stop a project publishing while one is still in
@@ -27,9 +26,8 @@ export const project = defineType({
   // 'Room story' (2026-10-18): the name the desk, Home and the Site Guide use.
   title: 'Room story',
   type: 'document',
-  // The two dates sit together at the foot of the form. Scheduling a story
-  // (publishAt, PORTS.md cards 111 and 114) is the free-plan way to time one:
-  // releases are off on this Studio, so there is no Schedule action.
+  // The date sits at the foot of the form, in its own fold. Nothing publishes by
+  // itself (card 247): to publish a story later, leave it a draft and press Publish.
   fieldsets: [
     {
       name: 'publishing',
@@ -64,7 +62,7 @@ export const project = defineType({
       type: 'slug',
       description: 'URL-friendly version (auto-generated).',
       options: { source: 'title', maxLength: 96 },
-      validation: slugRule,
+      validation: addressRule(),
     }),
     defineField({
       name: 'metaTitle',
@@ -501,19 +499,11 @@ export const project = defineType({
       title: 'Published at',
       type: 'datetime',
       description:
-        'The date shown on the room story, and the sort key for the portfolio (newest first). Setting it in the future does not delay go-live on its own: to publish the story later, use "Publish automatically at" below.',
+        'The date shown on the room story, and the sort key for the portfolio (newest first). Setting it in the future does not delay go-live.',
       fieldset: 'publishing',
       initialValue: () => new Date().toISOString(),
       validation: (Rule) => Rule.required(),
     }),
-    // "Publish automatically at": keep the story a draft and it publishes
-    // itself within the half hour (scripts/publish-due.mjs, run by
-    // .github/workflows/publish-due.yml). No group on this type, so the field
-    // takes the fieldset instead of publishAtField's default group.
-    (() => {
-      const { group: _group, ...field } = publishAtField();
-      return { ...field, fieldset: 'publishing' };
-    })(),
     // Hidden field managed by the orderable-document-list plugin.
     orderRankField({ type: 'project' }),
   ],

@@ -34,6 +34,7 @@ import Announcements from '@/components/Announcements.astro';
 import BackToTop from '@/components/BackToTop';
 import Analytics from '@/components/Analytics.astro';
 import SiteEvents from '@/components/analytics/SiteEvents.astro';
+import { pageTitle } from '@/lib/page-title';
 import '@/styles/globals.css';
 // Starwind UI CSS, accordion keyframes + @theme inline for new semantic tokens.
 // Imported AFTER globals.css so the brand :root declarations in globals.css win
@@ -178,20 +179,14 @@ const absOg = resolvedOg.startsWith('http') ? resolvedOg : new URL(resolvedOg, s
 // with it. The looser brand check (matches "Reid Design" not just "Reid Design
 // LLC") catches the most common editor abbreviation without producing
 // duplicates.
-const brandSuffix = ` | ${site.name}`;
-const legacyBrandSuffix = ` \u2014 ${site.name}`;
-const cleanTitle = title.endsWith(brandSuffix)
-  ? title.slice(0, -brandSuffix.length)
-  : title.endsWith(legacyBrandSuffix)
-    ? title.slice(0, -legacyBrandSuffix.length)
-    : title;
+// pageTitle() (src/lib/page-title.ts, card 246) strips the house suffix once (the old
+// em-dash one too) and gives the site's name when an entry has no title at all.
+const { clean: cleanTitle, full: joinedTitle } = pageTitle(title, site.name, '|');
 const brandRoot = 'Reid Design'; // base brand match for de-duplication
 const hasBrandInline = cleanTitle.toLowerCase().includes(brandRoot.toLowerCase());
-const joinedTitle =
-  cleanTitle === site.name || hasBrandInline ? cleanTitle : `${cleanTitle} | ${site.name}`;
 // Belt and braces: a title saved with an em-dash in the middle (not just as the
 // brand suffix) never reaches the browser tab or a search result.
-const fullTitle = joinedTitle.replace(/\s*\u2014\s*/g, ' | ');
+const fullTitle = (hasBrandInline ? cleanTitle : joinedTitle).replace(/\s*\u2014\s*/g, ' | ');
 
 // Alt text for the social-share image. Prefer the per-page seoImage's alt, then
 // the site default's alt, falling back to the page title. Describes the visible

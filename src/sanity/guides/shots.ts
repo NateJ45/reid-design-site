@@ -62,7 +62,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   },
   'publish-menu': {
     src: '/guide-shots/publish-menu.webp',
-    alt: 'The foot of a page in the editor, with the menu open from the three dots beside Publish: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
+    alt: 'The foot of a page in the editor, with the menu open from the three dots at the bottom right: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
     width: 700,
     height: 501,
     marks: [{ kind: 'stone', x: 93, y: 91.5, label: 'Click the three dots to open this menu.' }],

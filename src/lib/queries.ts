@@ -9,6 +9,7 @@
 import { client, sanityFetch } from './sanity';
 import type { SanityClient } from '@sanity/client';
 import type { RawChromeFacts } from './chrome-facts';
+import { buildableAddress } from './web-address';
 
 // Common Portable Text + image projection shorthand
 const IMAGE_PROJECTION = `{
@@ -671,7 +672,7 @@ export async function getAllPageSlugs(): Promise<string[]> {
     {},
     [],
   );
-  return list.map((p) => p.slug).filter(Boolean);
+  return list.map((p) => p.slug).filter(buildableAddress);
 }
 
 // Custom pages flagged to appear in the main nav and/or footer. Header.astro

@@ -3237,7 +3237,6 @@ export type Project = {
     review?: boolean;
   };
   publishedAt?: string;
-  publishAt?: string;
   orderRank?: string;
 };
 

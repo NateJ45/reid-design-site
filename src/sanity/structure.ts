@@ -175,7 +175,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
                 title: 'Saved sections',
                 icon: typeIcon('sectionPreset'),
                 explain:
-                  'Sections you keep to use again: a booking band, a seasonal offer, a review with its stars. Save one from any page with "Save a section as preset..." in the menu beside Publish, then add it to another page with "Insert a saved section".',
+                  'Sections you keep to use again: a booking band, a seasonal offer, a review with its stars. Save one from any page with "Save a section as preset..." behind the three dots at the bottom right, then add it to another page with "Insert a saved section".',
               }),
 
               S.divider(),
