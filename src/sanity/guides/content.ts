@@ -219,7 +219,6 @@ export const guides: Guide[] = [
     icon: 'image',
     lead: 'Pick them, put them in order, press Publish. No writing needed.',
     diy: 'self',
-    video: 'add-portfolio-photos',
     body: [
       {
         kind: 'p',
@@ -242,7 +241,6 @@ export const guides: Guide[] = [
         items: ['Click the three dots on the photo and choose `Remove`.', 'Click `Publish`.'],
       },
       { kind: 'h', text: 'One photo from your phone, on the go' },
-      { kind: 'video', key: 'post-portfolio-photo' },
       {
         kind: 'p',
         text: 'Open `Quick update` and tap `Post a photo`. Pick the photo, add a few words about it, choose `Portfolio` and save. It waits as a draft until you open the Portfolio and press `Publish`.',
@@ -647,7 +645,6 @@ export const guides: Guide[] = [
     icon: 'bolt',
     lead: 'A bar across the top of the website, or a popup, for a few days or weeks.',
     diy: 'self',
-    video: 'post-notice',
     body: [
       {
         kind: 'steps',
@@ -870,7 +867,6 @@ export const guides: Guide[] = [
     icon: 'check',
     lead: 'The stars on Home, Services, About and Contact.',
     diy: 'self',
-    video: 'update-rating',
     body: [
       {
         kind: 'steps',
@@ -897,7 +893,6 @@ export const guides: Guide[] = [
     icon: 'add',
     lead: 'A Google review, a kind text, an email: their words, on your website.',
     diy: 'self',
-    video: 'add-review',
     body: [
       {
         kind: 'steps',
@@ -929,7 +924,6 @@ export const guides: Guide[] = [
     icon: 'add',
     lead: 'Featured in a magazine, a blog or a podcast? Put it on the website.',
     diy: 'self',
-    video: 'add-press',
     body: [
       {
         kind: 'steps',
@@ -1046,7 +1040,6 @@ export const guides: Guide[] = [
     icon: 'question',
     lead: 'Asked the same thing twice this month? Answer it once on the website.',
     diy: 'self',
-    video: 'add-question',
     body: [
       {
         kind: 'steps',
