@@ -39,8 +39,8 @@ export interface HomeAction {
 /**
  * The cards Home can show. The last ones are the kit's own cards, drawn as they are:
  * `week` this week's jobs, `newsletter`, `pages` the map of
- * every page, `rail` the site's own kit homeRail cards. `videos` is retired (card 242): a config may
- * still name it, and nothing is drawn.
+ * every page, `rail` the site's own kit homeRail cards. `videos` (card 242) and `coming` (card 247)
+ * are retired: a config may still name them, and nothing is drawn.
  */
 export type HomeCardId =
   | 'website'
@@ -193,6 +193,8 @@ export interface StudioInterfaceConfig {
     corners?: number;
     /** Corner size of buttons, when it is not two thirds of `corners`. 999 makes them round. */
     buttonCorners?: number;
+    /** Corner size of pictures of pages. Default: slight (6 or less), however round the buttons are. */
+    pictureCorners?: number;
     /** 1.1 makes every field, list and menu row a tenth larger. */
     scale?: number;
   };
@@ -267,6 +269,15 @@ export interface StudioInterfaceConfig {
   /** Types with Archive and Restore (an `archived` field). Default: `page`. */
   pageTypes?: string[];
 
+  /**
+   * Small pictures of the website's pages (the Pages table, the command palette's preview, the
+   * card after Publish). Default on. Each is the real page in a small same-origin frame, so the
+   * site must let its own pages be framed: `Content-Security-Policy: frame-ancestors 'self'` in
+   * public/_headers (the starter has it), and no `X-Frame-Options: DENY`. A site that cannot
+   * send that sets `pictures: false`: the pictures go, everything beside them stays.
+   */
+  pictures?: boolean;
+
   /** The Live preview's page list: which fixed pages, in what order, under what names. */
   preview?: {
     pages?: { type: string; label: string }[];
@@ -302,6 +313,21 @@ export function setInterface(next: StudioInterfaceConfig): void {
 /** The site's settings. Read it inside a function, never while a module loads. */
 export const ui = (): StudioInterfaceConfig => config;
 
+/** The three corner sizes in pixels. Pictures stay slight, so round buttons never make pill-shaped pictures. */
+export function cornerSizes(
+  type: NonNullable<StudioInterfaceConfig['type']>,
+  corners: number,
+): { card: number; button: number; picture: number } {
+  const button = Math.round((corners * 2) / 3);
+  return {
+    card: corners,
+    button: type.buttonCorners ?? button,
+    picture: type.pictureCorners ?? Math.min(6, button),
+  };
+}
+
+/** Page pictures are on unless the site turned them off (`pictures: false`). */
+export const picturesOn = (c: StudioInterfaceConfig = config): boolean => c.pictures !== false;
 export const interfaceOn = (c: StudioInterfaceConfig = config): boolean => c.enabled !== false;
 export const editorOn = (c: StudioInterfaceConfig = config): boolean =>
   interfaceOn(c) && c.editor?.enabled !== false;
@@ -338,7 +364,7 @@ export const DEFAULT_GROUPS: MenuGroup[] = [
 ];
 
 export const DEFAULT_HINTS: Record<string, string> = {
-  home: 'What needs doing, and what is coming up',
+  home: 'What needs doing, and what changed last',
   'quick-update': 'Make a small change in a minute',
   structure: 'Every page, post and list on the website',
   presentation: 'Edit while you look at the real page',
@@ -435,39 +461,17 @@ const HOME_COLUMNS: Record<Exclude<HomeArrangement, 'kit'>, HomeCardId[][]> = {
   columns: [
     ['website', 'checklist', 'visitors', 'rail'],
     ['needs', 'week', 'newsletter'],
-    ['coming', 'recent', 'pages'],
+    ['recent', 'pages'],
   ],
   focus: [
-    [
-      'needs',
-      'week',
-      'website',
-      'checklist',
-      'coming',
-      'recent',
-      'newsletter',
-      'visitors',
-      'rail',
-      'pages',
-    ],
+    ['needs', 'week', 'website', 'checklist', 'recent', 'newsletter', 'visitors', 'rail', 'pages'],
   ],
   board: [
-    [
-      'website',
-      'needs',
-      'recent',
-      'coming',
-      'visitors',
-      'checklist',
-      'week',
-      'newsletter',
-      'rail',
-      'pages',
-    ],
+    ['website', 'needs', 'recent', 'visitors', 'checklist', 'week', 'newsletter', 'rail', 'pages'],
   ],
   split: [
     ['needs', 'recent', 'week', 'newsletter', 'pages'],
-    ['website', 'checklist', 'coming', 'visitors', 'rail'],
+    ['website', 'checklist', 'visitors', 'rail'],
   ],
 };
 

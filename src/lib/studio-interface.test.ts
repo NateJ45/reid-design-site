@@ -16,6 +16,8 @@ import {
   mergeInterface,
   nameLines,
   nameQuery,
+  cornerSizes,
+  picturesOn,
   sectionEditorOn,
   setInterface,
 } from './studio-interface.ts';
@@ -114,7 +116,7 @@ describe('Home', () => {
       const { cards } = homeSettings({ home: { arrangement } });
       const flat = cards.flat();
       assert.equal(new Set(flat).size, flat.length, arrangement);
-      for (const must of ['website', 'needs', 'recent', 'coming', 'visitors', 'week']) {
+      for (const must of ['website', 'needs', 'recent', 'visitors', 'week']) {
         assert.ok((flat as string[]).includes(must), `${arrangement} has no ${must}`);
       }
       seen.add(JSON.stringify(cards));
@@ -154,6 +156,25 @@ const files = (dir: string): string[] =>
     const p = join(dir, n);
     return statSync(p).isDirectory() ? files(p) : [p];
   });
+
+describe('page pictures', () => {
+  it('have their own corners: round buttons never make pill-shaped pictures', () => {
+    assert.deepEqual(cornerSizes({ buttonCorners: 999 }, 12), {
+      card: 12,
+      button: 999,
+      picture: 6,
+    });
+    assert.equal(cornerSizes({}, 3).picture, 2);
+    assert.equal(cornerSizes({ pictureCorners: 0 }, 14).picture, 0);
+  });
+  it('are on unless the site turns them off', () => {
+    assert.equal(picturesOn(), true);
+    setInterface({ pictures: false });
+    assert.equal(picturesOn(), false);
+    setInterface({ pictures: true });
+    assert.equal(picturesOn(), true);
+  });
+});
 
 describe('the shared code', () => {
   it("takes Sanity's private names in one file only", () => {

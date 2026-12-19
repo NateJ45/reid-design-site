@@ -36,6 +36,7 @@
 // The queries the live site runs test `archived != true`, never `archived ==
 // false`, so a page made before this field existed stays visible.
 // =============================================================================
+import { tidyAddress } from '../lib/web-address.ts';
 
 /** The minimum client surface these helpers need. Keeps them testable and free
  *  of a hard dependency on the Studio's client type. */
@@ -140,11 +141,8 @@ export async function duplicatePage(
   delete copy._rev;
   delete copy._createdAt;
   delete copy._updatedAt;
-  // A copy starts out of the archive, and out of any scheduled publish it
-  // inherited: republishing the original's schedule from a half-made copy is
-  // never what the editor meant.
+  // A copy starts out of the archive.
   delete copy.archived;
-  delete copy.publishAt;
 
   // A free address, in whichever slug shape this repo uses.
   const takenSlugs = new Set(
@@ -156,7 +154,8 @@ export async function duplicatePage(
       .map(readSlug)
       .filter((s): s is string => Boolean(s)),
   );
-  const baseSlug = readSlug(source.slug) || 'page';
+  // Tidied, so a copy of a page with an untidy old address does not pass it on (card 245).
+  const baseSlug = tidyAddress(readSlug(source.slug)) || 'page';
   const nextSlug = freeSlug(baseSlug, takenSlugs);
   copy.slug = typeof source.slug === 'string' ? nextSlug : { _type: 'slug', current: nextSlug };
 

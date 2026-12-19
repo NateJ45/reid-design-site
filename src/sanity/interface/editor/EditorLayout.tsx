@@ -310,24 +310,17 @@ function StatusSummary({ input, layout }: { input: ObjectInputProps; layout: Typ
   const state = docStatus({
     published: Boolean(published),
     draft: Boolean(draft),
-    publishAt: pick(layout.publishAtField),
     endsAt: pick(layout.endsAtField),
     archivedPublished: published?.archived === true,
     archivedDraft: draft?.archived === true,
   });
-  const publishAt = pick(layout.publishAtField) ?? null;
   const when = formatWhen(
     (draft?._updatedAt as string | undefined) ?? (published?._updatedAt as string | undefined),
   );
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px' }}>
-      <StatusPill state={state} scheduledAt={publishAt} />
+      <StatusPill state={state} />
       <p style={muted}>{when ? `Last changed ${when}` : 'Not saved yet'}</p>
-      {state === 'scheduled' ? (
-        <p style={{ ...muted, flexBasis: '100%' }}>
-          It goes live by itself at that time. The Publish button still publishes it now.
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -337,6 +330,8 @@ function LiveAddress({ input }: { input: ObjectInputProps }) {
   const path = livePathFor(input.schemaType.name, value);
   const id = (input.value as { _id?: string } | undefined)?._id ?? '';
   const edit = useEditState(id ? getPublishedId(id) : '', input.schemaType.name, 'low');
+  // A type with no page of its own (a category, a term) never gets an address to show.
+  if (!path && !livePathFor(input.schemaType.name, { slug: { current: 'x' } })) return null;
   if (!path)
     return <p style={muted}>The address appears here once the web address is filled in.</p>;
   const url = `${SITE_URL_FOR_PREVIEW}${path}`;
