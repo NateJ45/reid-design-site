@@ -29,26 +29,12 @@ import type { GuideShotData } from '../../lib/studio-look.ts';
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   // Retaken 2026-12-19 in the new Studio, from the test bench (the real Studio with a pretend
   // signed-in user and the public dataset; nothing is written), light.
-  'publish-button': {
-    src: '/guide-shots/publish-button.webp',
-    alt: 'The top of a page in the editor: the Changes label, and the Publish button at the right.',
-    width: 900,
-    height: 377,
-    marks: [],
-  },
   'publish-menu': {
     src: '/guide-shots/publish-menu.webp',
     alt: 'The foot of a page in the editor, with the menu open from the three dots beside Publish: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
     width: 700,
     height: 501,
     marks: [{ kind: 'stone', x: 93, y: 91.5, label: 'Click the three dots to open this menu.' }],
-  },
-  'quick-update-tiles': {
-    src: '/guide-shots/quick-update-tiles.webp',
-    alt: 'Quick update on a phone: seven big buttons, Post a photo, Add a review, Post a notice, Add a press mention, Add a question, Update your Google rating and Change your availability.',
-    width: 585,
-    height: 1547,
-    marks: [],
   },
   'portfolio-photos': {
     src: '/guide-shots/portfolio-photos.webp',
@@ -67,12 +53,5 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       { kind: 'stone', x: 90, y: 50.5, label: 'The link you send when you ask for a review.' },
       { kind: 'stone', x: 80, y: 96.4, label: 'Set this to the day you looked.' },
     ],
-  },
-  'help-panel': {
-    src: '/guide-shots/help-panel.webp',
-    alt: 'Help for this page open beside the Portfolio: Worth a look, with nothing to flag, then How to, the guides for this page.',
-    width: 520,
-    height: 600,
-    marks: [],
   },
 };

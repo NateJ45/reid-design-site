@@ -8,7 +8,7 @@
 - `src/sanity/guides/content.ts` is rewritten for the new Studio in eight sections. All 39 old addresses (slugs) still work. New pages: `find-your-way`, `live-preview`, `photo-library`, `lists`, `hours-and-address`, `take-it-down`, `something-wrong`.
 - `src/lib/guide-wording.test.ts` fails when a guide names a button or screen the Studio does not have. Names from other places go in `src/sanity/guides/outside.ts`.
 - A glossary: words with dots under them show a meaning on hover, focus or tap. This site's own 16 are in `src/sanity/guides/glossary.ts`.
-- The pictures in the guides are new ones of the new Studio; four no guide used are gone.
+- The old Studio's pictures are gone. Three are retaken; three more follow (`docs/PENDING.md`).
 - A redirect with a space in its address is skipped and named in the build log (`src/lib/redirect-spaces.ts`): one would make Cloudflare refuse the whole deploy. Services have the pages' rule for web addresses: small letters, numbers and dashes (`src/sanity/schemaTypes/_slugRule.ts`).
 - The last clip files are gone: `src/sanity/guides/videos.ts`, `tools/tutorial-videos/`.
 - Live preview's page menu can put a page Staci built in or out of the top menu (`preview.menu: 'switch'`).

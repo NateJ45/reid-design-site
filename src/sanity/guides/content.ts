@@ -120,7 +120,6 @@ export const guides: Guide[] = [
           },
         ],
       },
-      { kind: 'shot', key: 'publish-button' },
       { kind: 'h', text: 'What the labels mean' },
       {
         kind: 'table',
@@ -400,7 +399,6 @@ export const guides: Guide[] = [
           'Close it with the cross. It never changes anything.',
         ],
       },
-      { kind: 'shot', key: 'help-panel' },
       {
         kind: 'p',
         text: 'Some boxes also have a small `How to` button after their description. It opens the guide at the part about that box.',
@@ -442,7 +440,6 @@ export const guides: Guide[] = [
           },
         ],
       },
-      { kind: 'shot', key: 'quick-update-tiles' },
       { kind: 'h', text: 'What each one does' },
       {
         kind: 'table',
