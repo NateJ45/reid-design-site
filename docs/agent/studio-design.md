@@ -17,7 +17,8 @@ stays underneath: `studio-kit.md`. The public site's look: `DESIGN.md`.
   old sortable review and price tables stay ("Reviews, sort by any column", under Reviews).
 - **Page layouts** have their own screen, "Start a page from a layout" (Pages, or New). The shared New now asks "start
   from" for types with more than one starting point as well; the screen stays because it explains each layout.
-- **Not visible on the bench:** the Live preview (it needs a real sign-in) and Vision. Check both signed in.
+- **Not visible on the bench:** the page inside the Live preview (it needs a real sign-in; its outline and editor do
+  show, screen `preview`) and Vision. Check both signed in.
 - **Comments stay on**, against the shared guide: they are how Staci leaves Nathan a question (OPERATIONS.md, "Field
   comments"). Tasks are off; nothing used them.
 - **The status line stays** under the top bar, beside Home's Your website card.
