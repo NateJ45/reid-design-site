@@ -338,7 +338,7 @@ export const guides: Guide[] = [
         items: [
           'Open the page, then the `Page layout` box near the top.',
           'Each built-in part of the page is a row. Drag a row to move that part up or down.',
-          'Click `Add item` between two rows to drop in an extra section: words, photos, fold-out questions, a dated notice, your contact details and more. The guide on choosing a section says what each one is for.',
+          'Click `+ Add a section here` above a row, or `Add a section` under the list, to drop in an extra section: words, photos, fold-out questions, a dated notice, your contact details and more. The guide on choosing a section says what each one is for.',
           'To hide a part, remove its row. Nothing is deleted: add the row back and the part returns with its words.',
           'Check it in `Live preview`, then click `Publish`.',
         ],
@@ -370,38 +370,36 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'p',
-        text: 'Click `Add item` in a page’s sections list. The menu shows a small picture of each kind, in these groups.',
+        text: 'Click `Add a section` under a page’s sections list. The window shows a small picture of each kind, in these groups, with a search box if you know what you want.',
       },
       { kind: 'h', text: 'Banners and buttons' },
       {
         kind: 'bullets',
         items: [
-          '`Hero (big page opener)` and `Call-to-action band`: a big opener, or a band that asks for the booking.',
+          '`Opening banner` and `Closing invitation`: a big opener, or a band that asks for the booking.',
         ],
       },
       { kind: 'h', text: 'Text, quotes and numbers' },
       {
         kind: 'bullets',
         items: [
-          '`Text block` and `Text in columns`: a few paragraphs, or two or three short columns side by side.',
-          '`Quote / testimonial` and `Numbers row (stats)`: one client’s words, or a few figures worth knowing.',
-          '`Row of buttons or link cards`: where to go next, as buttons or as cards with a line of text.',
+          '`Text` and `Text in columns`: a few paragraphs, or two or three short columns side by side.',
+          '`One quote` and `Numbers row`: one client’s words, or a few figures worth knowing.',
+          '`Row of buttons`: where to go next, as buttons or as cards with a line of text.',
         ],
       },
       { kind: 'h', text: 'Photos and video' },
       {
         kind: 'bullets',
-        items: [
-          '`Image + text (side by side)`, `Photo gallery (grid)` and `Video` (a YouTube or Vimeo link).',
-        ],
+        items: ['`Photo beside words`, `Photo gallery` and `Video` (a YouTube or Vimeo link).'],
       },
       { kind: 'h', text: 'Rooms and photos' },
       {
         kind: 'bullets',
         items: [
-          '`One wide photo with a caption`: opens bigger when someone taps it.',
+          '`One wide photo`: opens bigger when someone taps it.',
           '`Cards with photos`: a few rooms or services side by side, each with a line of text and a link.',
-          '`Groups of cards with an index`: a longer set of cards in named groups, with a list of the groups beside them.',
+          '`Groups of cards`: a longer set of cards in named groups, with a list of the groups beside them.',
         ],
       },
       { kind: 'h', text: 'Notes and notices' },
@@ -409,7 +407,7 @@ export const guides: Guide[] = [
         kind: 'bullets',
         items: [
           '`A letter`: a short note in your own words, signed by you. Good on About or Contact.',
-          '`Notice with dates`: one slim line, like "Spring consultations are open". Give it a last day and it takes itself down.',
+          '`Notice`: one slim line, like "Spring consultations are open". Give it a last day and it takes itself down.',
           '`Timeline`: dated steps, like how a project went from first visit to reveal.',
         ],
       },
@@ -417,7 +415,7 @@ export const guides: Guide[] = [
       {
         kind: 'bullets',
         items: [
-          '`Fold-out questions and answers`: the questions people ask, each opening on a tap.',
+          '`Fold-out answers`: the questions people ask, each opening on a tap.',
           '`Tabs`: a few short panels a visitor switches between.',
         ],
       },
@@ -544,7 +542,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the other page and find its sections list.',
-          'Click `Insert a saved section` under the list and pick one.',
+          'Click `Add a section`, choose `Saved sections` and pick one.',
           '`Add a copy` gives this page its own copy to change freely. `Add synced` shows the saved section itself, so it stays the same everywhere.',
         ],
       },
@@ -572,7 +570,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Add the saved section to each page with `Insert a saved section`, then `Add synced`.',
+          'Add the saved section to each page with `Add a section`, then `Saved sections`, then `Add synced`.',
           'To change it, open `Pages` in the menu, then `Saved sections`, change it, and click `Publish`.',
           'Every page that shows it updates with the next website update.',
         ],
@@ -604,7 +602,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open the page (Home works well), find its sections list, and click `Insert a saved section`.',
+          'Open the page (Home works well), find its sections list, click `Add a section`, and choose `Saved sections`.',
           'Pick the one for the season and choose `Add a copy`.',
           'Replace the [square brackets] with your dates and words, and move it where you want it.',
           'Click `Publish`. Remove it again when the season is over.',
@@ -944,7 +942,7 @@ export const guides: Guide[] = [
       },
       {
         kind: 'p',
-        text: 'It shows wherever a `Press mentions` section sits, newest first. To add that section to a page, open the page, `Add item` in its sections, and pick `Press mentions` under "Reviews and press". Nothing shows until there is at least one mention.',
+        text: 'It shows wherever a `Press mentions` section sits, newest first. To add that section to a page, open the page, click `Add a section` under its sections, and pick `Press mentions` under "Reviews and press". Nothing shows until there is at least one mention.',
       },
     ],
   },

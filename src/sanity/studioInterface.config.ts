@@ -394,6 +394,13 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     placeholder: /\[[^\]]{3,}\]/,
   },
 
+  // A built-in part of a page has no picture of its own, so its card shows its icon. Every other
+  // kind has one (npm run thumbnails).
+  sections: {
+    picture: (type) =>
+      type.endsWith('SectionMarker') ? undefined : `/section-thumbnails/${type}.jpg`,
+  },
+
   // The Checkup already says when the rating or a notice is out of date, and these pages do
   // not go stale by age, so Needs you does not nag about them.
   stale: [],

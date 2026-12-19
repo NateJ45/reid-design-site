@@ -37,8 +37,8 @@
 // Creating one from scratch in this list works too.
 //
 // HOW ONE IS USED. Two ways, all from the authoring kit or before it:
-//   - "Insert a saved section" under any page's sections list
-//     (src/sanity/components/PageBuilderInput.tsx) adds a COPY or a SYNCED one;
+//   - "Add a section", then Saved sections, on any page's sections list
+//     (src/sanity/interface/sectionPicker/) adds a COPY or a SYNCED one;
 //   - a "Synced section" block picks one by reference.
 //
 // A COPY is not a link: editing the preset never changes the pages it was
