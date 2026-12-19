@@ -584,10 +584,10 @@ export const kitConfig: KitConfig = {
       body: 'Home opens first every time. It shows your jobs for the week, whether your last change is on the website yet, and anything that needs fixing.',
     },
     {
-      title: 'Content is where you edit',
-      short: 'Content',
+      title: 'The menu has everything',
+      short: 'Menu',
       meaning: 'pages',
-      body: 'Click Content in the top bar to change any page, add portfolio photos, change a price or add a review.',
+      body: 'Use the menu to change any page, add portfolio photos, change a price or add a review.',
     },
     {
       title: 'Live preview shows the real page',
@@ -605,7 +605,7 @@ export const kitConfig: KitConfig = {
       title: 'Help is always one click away',
       short: 'Help',
       meaning: 'help',
-      body: 'Site Guide in the top bar has step-by-step help for every job, and you can print any of it. Stuck? Home has a card for asking Nathan.',
+      body: 'Site Guide, at the foot of the menu, has step-by-step help for every job, and you can print any of it. Stuck? Home has a card for asking Nathan.',
     },
   ],
 

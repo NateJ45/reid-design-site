@@ -40,6 +40,7 @@ import { TRASH_TYPE } from '../lib/studio-trash';
 import { STAFF_TYPE, WEEK_TYPE } from '../lib/studio-kit';
 import { tableListItem } from './workflow';
 import { TABLES } from './tables.config';
+import { PageLayouts } from './interface-reid/PageLayouts';
 
 const SINGLETON_TYPES = [
   'siteSettings',
@@ -157,6 +158,14 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
                 explain:
                   'Pages of your own: a service explained in full, a town you work in, a seasonal styling offer. Start from a ready-made layout and change the words.',
               }),
+
+              // The ready-made page layouts (pageTemplates.ts). The interface's New makes a blank
+              // page, so the layouts have a screen of their own (card 241).
+              S.listItem()
+                .id('page-layouts')
+                .title('Start a page from a layout')
+                .icon(brandIcon('sections'))
+                .child(S.component(PageLayouts).id('page-layouts').title('Start a page')),
 
               // Saved sections and patterns (the authoring kit, card 109): a
               // band or a group of bands kept for reuse, as a copy or synced.

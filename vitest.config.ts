@@ -48,6 +48,12 @@ export default defineConfig({
       'src/lib/video-ranges.test.ts',
       // Card 98 (2026-11-20): node:test file.
       'src/lib/format-date.test.ts',
+      // Card 241 (2026-12-19), the Studio interface: node:test files.
+      'src/lib/editor-layout.test.ts',
+      'src/lib/preview-outline.test.ts',
+      'src/lib/section-editor.test.ts',
+      'src/lib/section-hidden.test.ts',
+      'src/lib/section-picker.test.ts',
     ],
   },
 });

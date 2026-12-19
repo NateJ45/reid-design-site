@@ -47,6 +47,7 @@ import { studioEdges } from './src/sanity/studioEdges.config';
 // The site's own font files for the Studio (card 116; written by hand here,
 // because the Fontshare faces are fetched at build time, not @fontsource).
 import './src/sanity/studioFonts.css';
+import './src/sanity/interface-reid/reid.css';
 import brand from './brand/brand.config.json';
 import { CharacterCountInput } from './src/sanity/components/CharacterCountInput';
 import { documentBadges } from './src/sanity/components/documentBadges';
@@ -58,7 +59,10 @@ import { PAGE_TEMPLATES } from './src/sanity/pageTemplates';
 import { withSlugRedirect } from './src/sanity/components/slugRedirect';
 import { normalizeStudioDeepLink } from './src/sanity/lib/studio-deep-link';
 import { ncsStudioKit } from './src/sanity/kit';
-import { kitConfig } from './src/sanity/kit.config';
+import { kitConfig as siteKit } from './src/sanity/kit.config';
+// The frame around the Studio (starter card 241): menu, top bar, Home, tables, editor.
+import { studioInterface } from './src/sanity/interface';
+import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcon, brandIcons, typeIcon, withBrandPreviews } from './src/sanity/brandIcons';
 import { TRASH_TYPE } from './src/lib/studio-trash';
@@ -83,8 +87,39 @@ const DISPLAY_STACK = '"Zodiak", Georgia, "Times New Roman", serif';
 const BODY_STACK = '"General Sans", system-ui, -apple-system, sans-serif';
 const STUDIO_FONTS = { display: DISPLAY_STACK, body: BODY_STACK };
 
-const studioTheme = buildStudioTheme(STUDIO_FONTS);
 seedLightScheme();
+
+// Singleton document types, one instance each, not duplicable.
+const SINGLETON_TYPES = new Set<string>([
+  'siteSettings',
+  'businessInfo',
+  'homePage',
+  'aboutPage',
+  'processPage',
+  'servicesPage',
+  'portfolioPage',
+  'faqPage',
+  'contactPage',
+  'notFoundPage',
+  'eDesignPage',
+  'privacyPage',
+  'studioGuide',
+  'studioNotes',
+  'studioPlaybook',
+]);
+
+// The interface's pieces, each placed below where its comment in
+// src/sanity/interface/index.ts says. Choices: src/sanity/studioInterface.config.ts.
+// Every `studio.*` hands back the plain Studio when that file says `enabled: false`.
+const studio = studioInterface(studioInterfaceConfig, {
+  kit: siteKit,
+  desk: deskStructure,
+  theme: buildStudioTheme(STUDIO_FONTS),
+  singletons: SINGLETON_TYPES,
+  navbar: StudioWordmarkNavbar,
+  navigator: PreviewNavigator,
+});
+const kitConfig = studio.kit;
 
 // The sign-in line and Sanity's words on its own screens (card 120).
 const wording = studioWording(brand.name, studioEdges);
@@ -111,10 +146,10 @@ export default defineConfig({
   // Staci signs out and in once after this deploys.
   auth: { loginMethod: 'token' },
   subtitle: wording.subtitle,
-  i18n: { bundles: wording.bundles },
+  i18n: { bundles: [...wording.bundles, ...studio.bundles] },
   // The wordmark slot (none on this site, see studioEdges.config.ts). At the
   // ROOT on purpose: the root's navbar middleware sits innermost.
-  studio: { components: { navbar: StudioWordmarkNavbar } },
+  studio: { components: { navbar: studio.navbar } },
 
   // envVal reads process.env (sanity CLI) and import.meta.env (the embedded
   // Studio, which has no real `process` in the browser). A bare process.env
@@ -123,7 +158,7 @@ export default defineConfig({
     envVal('SANITY_STUDIO_PROJECT_ID', 'PUBLIC_SANITY_PROJECT_ID') || 'placeholder-project-id',
   dataset: envVal('SANITY_STUDIO_DATASET', 'PUBLIC_SANITY_DATASET') || 'production',
 
-  theme: studioTheme,
+  theme: studio.theme,
 
   // RELEASES OFF (2026-09-29, as on stonesteps-50k). Sanity 6 ships a Releases
   // tool for bundling changes into a scheduled publish. This site has one
@@ -138,6 +173,10 @@ export default defineConfig({
   // and publish-due, so the tool is hidden rather than left as a dead end.
   scheduledDrafts: { enabled: false },
 
+  // TASKS OFF (2026-12-19, with the new interface): nobody here uses them. Comments stay ON:
+  // they are how Staci leaves Nathan a question on a field (OPERATIONS.md, "Field comments").
+  tasks: { enabled: false },
+
   // Global form customization. Registering the character-count input once here
   // applies it to every capped text field across all schemas. The component
   // falls through to the default input for anything that isn't a string/text
@@ -150,8 +189,9 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: deskStructure,
+      structure: studio.structure,
     }),
+    ...studio.editorPlugins,
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (never the real public pages: see src/sanity/resolve.ts and
     // src/pages/preview/). previewMode only sets `enable`, because `disable` is
@@ -170,13 +210,7 @@ export default defineConfig({
       },
       // The Squarespace-style page list beside the preview: click a page, the
       // preview jumps there and the edit panel follows.
-      components: {
-        unstable_navigator: {
-          component: PreviewNavigator,
-          minWidth: 160,
-          maxWidth: 280,
-        },
-      },
+      components: studio.preview,
     }),
     // Unsplash plugin, adds an "Unsplash" tab to every image picker. Part of
     // the matched Sanity set (it wants @sanity/ui ^4).
@@ -212,12 +246,15 @@ export default defineConfig({
       ],
       messages: false,
     }),
+    ...studio.beforeKit,
     // The Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts).
     // KEEP IT LAST of the tool plugins: its tools reducer has to see every
     // other plugin's tools. See docs/agent/studio-kit.md.
     ncsStudioKit(kitConfig),
     // Icons by meaning on every tool and plugin type (card 119). After the kit.
     brandIcons(),
+    // The frame itself: last, so it sees every tool.
+    ...studio.last,
   ],
 
   // Site stats: the 28-day traffic panel (src/sanity/components/StatsTool.tsx,
@@ -230,7 +267,7 @@ export default defineConfig({
   schema: {
     // Portable Text in the site's fonts (card 116); every document type gets
     // its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(withEditorTypography(schemaTypes, STUDIO_FONTS)),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // Starting layouts. Pages Staci builds start from a page template (the
     // authoring kit, card 109: src/sanity/pageTemplates.ts); `sections` and
     // `fields` are functions so every new page gets fresh _keys. A room story
@@ -252,6 +289,7 @@ export default defineConfig({
   },
 
   document: {
+    inspectors: (prev) => studio.inspectors(prev),
     // Custom at-a-glance status badges (Featured / Needs a photo / Add SEO)
     // rendered next to the publish status.
     badges: (prev) => [...prev, ...documentBadges],
@@ -286,31 +324,16 @@ export default defineConfig({
       // stories Check this page / Undo / Redo. Move to Trash is the kit's,
       // added for the types in kitConfig.trashTypes.
       if (SINGLETON_TYPES.has(schemaType)) {
-        return withEditorActions(
-          schemaType,
-          prev.filter(({ action }) => !['unpublish', 'delete', 'duplicate'].includes(action || '')),
+        return studio.actions(
+          withEditorActions(
+            schemaType,
+            prev.filter(
+              ({ action }) => !['unpublish', 'delete', 'duplicate'].includes(action || ''),
+            ),
+          ),
         );
       }
-      return withEditorActions(schemaType, prev);
+      return studio.actions(withEditorActions(schemaType, prev));
     },
   },
 });
-
-// Singleton document types, one instance each, not duplicable.
-const SINGLETON_TYPES = new Set<string>([
-  'siteSettings',
-  'businessInfo',
-  'homePage',
-  'aboutPage',
-  'processPage',
-  'servicesPage',
-  'portfolioPage',
-  'faqPage',
-  'contactPage',
-  'notFoundPage',
-  'eDesignPage',
-  'privacyPage',
-  'studioGuide',
-  'studioNotes',
-  'studioPlaybook',
-]);

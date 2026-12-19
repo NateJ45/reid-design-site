@@ -25,7 +25,7 @@ export const TABLES: TableConfig[] = [
   },
   {
     id: 'testimonial-table',
-    title: 'Reviews as a table',
+    title: 'Reviews, sort by any column',
     type: 'testimonial',
     projection: 'date, attribution, source, rating, hideOnWebsite',
     columns: [

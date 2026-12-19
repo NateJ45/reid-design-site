@@ -1,9 +1,28 @@
 # The Studio's design: the project board
 
 Written 2026-12-18 as the plan for moving this Studio to the family's new interface (grouped side menu, light top bar,
-calm Home, full-width tables, focused editor). **Nothing here is built yet.** Structure and behaviour will come from the
-starter's shared code; this file is what makes it Reid Design's. Who edits and their jobs: `studio-plan.md`. The kit that
+calm Home, full-width tables, focused editor), and **built 2026-12-19** on the starter's shared code (PORTS.md card 241,
+`studio-interface.md`). This file is what makes it Reid Design's; "As built" below says where the result differs. Who edits and their jobs: `studio-plan.md`. The kit that
 stays underneath: `studio-kit.md`. The public site's look: `DESIGN.md`.
+
+## As built (2026-12-19)
+
+- **Where it lives:** choices in `src/sanity/studioInterface.config.ts`; the menu's head, the Home cards and "Start a
+  page" in `src/sanity/interface-reid/` with their styles in `reid.css`; what the cards read in `src/lib/reid-home.ts`.
+  `src/sanity/interface/` is PORTABLE: never edit it here. `enabled: false` in the config brings the old Studio back.
+- **Home** uses the shared "split" arrangement at every desktop width, so What clients see sits under the photos instead
+  of running full width. The availability line is in that card, not the greeting (the greeting line is fixed text).
+  Phones show six photos, three across.
+- **One extra column per table** is what the shared tables allow, so Reviews puts source, stars and town in one, and the
+  old sortable review and price tables stay ("Reviews, sort by any column", under Reviews).
+- **Page layouts** have their own screen, "Start a page from a layout" (Pages, or New), because the shared New makes a
+  blank page.
+- **Comments stay on**, against the shared guide: they are how Staci leaves Nathan a question (OPERATIONS.md, "Field
+  comments"). Tasks are off; nothing used them.
+- **The status line stays** under the top bar, beside Home's Your website card.
+- **Looking at it without signing in:** `node tools/studio-bench/shoot.mjs --port 4693` (screens in
+  `tools/studio-bench/screens.json`). Run `node scripts/fetch-fonts.mjs` first or the brand fonts are missing. The CI
+  snapshot holds one service and one review, so the paint chips look sparse there.
 
 ## The idea
 

@@ -1,0 +1,423 @@
+/* Safe to edit by hand.
+   Reid Design's own drawing on the shared Studio interface (docs/agent/studio-design.md).
+   The shared frame writes its CSS in <style> tags inside the page, so every rule here that
+   changes one of its classes starts with `html` to win. Colors are the --si-* variables, set in
+   studioInterface.config.ts, so dark mode needs no second sheet. If a Studio update renames a
+   class, the worst case is the shared look coming back; nothing stops working. */
+
+/* ---------- The menu: the public phone menu's contents page ---------- */
+html :is(.ash-rail, .ash-nav--drawer) {
+  /* Cream words and an Oat second tone, never faded: both pass AA on Espresso. */
+  --ash-muted: var(--si-rail-ink);
+  --ash-title: var(--si-rail-mark);
+  --ash-rule: color-mix(in srgb, var(--si-rail-ink) 22%, transparent);
+}
+html .ash-nav {
+  gap: 0;
+}
+html .ash-nav > .ash-group {
+  gap: 0;
+  padding: 12px 0;
+}
+html .ash-nav > .ash-group + .ash-group {
+  border-top: 1px solid var(--ash-rule);
+}
+html .ash-nav > .ash-group:first-child {
+  padding-top: 0;
+}
+html .ash-group .ash-group__title {
+  padding: 2px 12px 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+html :is([data-wide]:not([data-collapsed]) .ash-rail__scroll, .ash-nav--drawer) .ash-item {
+  position: relative;
+  min-height: 34px;
+  border-radius: 0;
+  font-family: var(--si-display);
+  font-size: 17.5px;
+  font-weight: 400;
+}
+html .ash-nav--drawer .ash-item.ash-item {
+  min-height: 44px;
+  font-size: 20px;
+}
+html .ash-nav--drawer .ash-item__icon {
+  display: none;
+}
+html .ash-rail .ash-item:hover {
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+/* The page you are on: italic, with a dot before it. No block, no bar. */
+html .ash-nav .ash-item[aria-current='page'],
+html .ash-rail__foot .ash-item[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  font-style: italic;
+}
+html
+  :is([data-wide]:not([data-collapsed]) .ash-rail__scroll, .ash-nav--drawer)
+  .ash-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--si-rail-mark);
+}
+html [data-collapsed] .ash-rail .ash-item[aria-current='page'] {
+  background: var(--ash-selected);
+}
+html .ash-nav .ash-item__time {
+  color: var(--si-rail-mark);
+  font-family: var(--si-body);
+  font-size: 12.5px;
+  font-style: normal;
+}
+html .ash-nav .ash-badge {
+  font-family: var(--si-body);
+  font-style: normal;
+}
+
+/* The head of the menu. */
+.rdm {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px 18px 22px;
+}
+.rdm img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+.rdm__words {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.rdm__name {
+  color: var(--si-rail-ink);
+  font-family: var(--si-display);
+  font-size: 22px;
+  line-height: 1.1;
+}
+.rdm__place {
+  color: var(--si-rail-mark);
+  font-family: var(--si-body);
+  font-size: 13px;
+}
+
+/* ---------- One solid button on a screen: Home's first action ---------- */
+html .ash-new:not(.ash-new--round) {
+  border: 1px solid var(--si-accent);
+  background: transparent;
+  color: var(--si-ink);
+}
+html .ash-new:not(.ash-new--round):hover {
+  background: var(--si-soft);
+}
+html .ahm-site .ahm-btn--solid {
+  border-color: var(--si-rule);
+  background: transparent;
+  color: var(--si-ink);
+}
+html .ahm-site .ahm-btn--solid:hover {
+  border-color: var(--si-accent);
+  background: transparent;
+  color: var(--si-ink);
+}
+
+/* ---------- Home ---------- */
+html .ahm-greet .ahm-greet__hello {
+  font-size: clamp(30px, 1.6vw + 18px, 44px);
+  line-height: 1.08;
+}
+html .ahm-card__title {
+  font-size: 21px;
+}
+
+/* The photo wall: 4:5 crops, square corners as on the site, the first at double size. */
+.rdh-photos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rdh-photo {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  background: var(--si-soft);
+}
+.rdh-photo:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.rdh-photos[data-few] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rdh-photo__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.rdh-photo__link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 160ms ease;
+}
+.rdh-photo__link:hover img {
+  opacity: 0.86;
+}
+.rdh-photo__flag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 7px;
+  background: var(--si-warn-bg);
+  color: var(--si-warn-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Paint chips: the color, then its paper label. Tones 1 to 4 of the site's fan deck, all of
+   which hold ink text at AA, the same in light and dark because a chip is a chip. */
+.rdh-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rdh-chip {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--si-rule);
+  background: #fffdfa;
+  color: #231e1b;
+  text-decoration: none;
+}
+.rdh-chip__color {
+  display: flex;
+  align-items: flex-end;
+  min-height: 76px;
+  padding: 10px 12px;
+  background: #f1e7dc;
+  font-family: var(--si-display);
+  font-size: 19px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.rdh-chips li:nth-child(4n + 2) .rdh-chip__color {
+  background: #e2cfbd;
+}
+.rdh-chips li:nth-child(4n + 3) .rdh-chip__color {
+  background: #cdb09a;
+}
+.rdh-chips li:nth-child(4n + 4) .rdh-chip__color {
+  background: #b39079;
+}
+.rdh-chip__name {
+  padding: 9px 12px 11px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.rdh-chip:hover .rdh-chip__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rdh-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--si-rule);
+}
+.rdh-facts dt {
+  color: var(--si-muted);
+  font-size: 13px;
+}
+.rdh-facts dd {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+.rdh-facts__big {
+  font-family: var(--si-display);
+  font-size: 27px;
+  line-height: 1.15;
+}
+.rdh-facts__line {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.rdh-facts__sub {
+  color: var(--si-muted);
+  font-size: 13px;
+}
+
+/* Phones: what needs her, then the photos three across, then the rest. */
+@container (max-width: 759px) {
+  html .ahm-cols .ahm-needs {
+    order: 0;
+  }
+  html .ahm-cols .rdh-wall {
+    order: 1;
+  }
+  html .ahm-cols .rdh-clients {
+    order: 2;
+  }
+  html .ahm-cols .ahm-site {
+    order: 3;
+  }
+  .rdh-photos,
+  .rdh-photos[data-few] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .rdh-chips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .rdh-chip {
+    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .rdh-chip__color {
+    min-height: 52px;
+    align-items: center;
+    font-size: 17px;
+  }
+  .rdh-chip__name {
+    align-self: center;
+  }
+}
+
+/* ---------- "Start a page": the ready-made layouts ---------- */
+.rdl {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 40px);
+  color: var(--si-ink);
+  font-family: var(--si-body);
+}
+.rdl__title {
+  margin: 0;
+  font-family: var(--si-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.rdl__lead {
+  max-width: 58ch;
+  margin: 8px 0 20px;
+  color: var(--si-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.rdl__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--si-rule);
+  list-style: none;
+}
+.rdl__row {
+  display: grid;
+  gap: 3px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--si-rule);
+  color: inherit;
+  text-decoration: none;
+}
+.rdl__name {
+  font-family: var(--si-display);
+  font-size: 19px;
+}
+.rdl__row:hover .rdl__name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rdl__what {
+  color: var(--si-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+:is(.rdh-photo__link, .rdh-chip, .rdl__row):focus-visible {
+  outline: 2px solid var(--si-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdh-photo__link img {
+    transition: none;
+  }
+}
+
+/* ---------- Small fits to the shared frame ---------- */
+/* The menu is longer than a laptop screen, so its last visible line fades to say there is more. */
+html [data-wide]:not([data-collapsed]) .ash-rail__scroll {
+  padding-bottom: 32px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+}
+html [data-wide]:not([data-collapsed]) .ash-rail__foot {
+  gap: 2px;
+  padding: 6px 12px 10px;
+}
+/* Home's slim column is too narrow for a label, words and a button side by side. */
+html .ahm-row--need {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'pill btn' 'words btn';
+  gap: 6px 12px;
+  align-items: center;
+}
+html .ahm-row--need > :first-child {
+  grid-area: pill;
+  justify-self: start;
+}
+html .ahm-row--need .ahm-row__words {
+  grid-area: words;
+}
+html .ahm-row--need .ahm-btn {
+  grid-area: btn;
+}
+html .ahm-row--need .ahm-row__title {
+  white-space: normal;
+}
+/* Lists: Espresso for what is chosen, and headings in ordinary letters. */
+html .ct {
+  --ui-heading: var(--si-accent);
+}
+html .ct .ct-title {
+  color: var(--si-ink);
+}
+html .ct .ct-hcell {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}

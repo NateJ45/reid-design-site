@@ -16,7 +16,9 @@ items to "Recently closed" with a date, and prune that section when it grows.
 
 ### From 2026-12-18: the new Studio interface
 
-- [ ] **Designed, not built**: `docs/agent/studio-design.md`. Waits for the starter's shared Studio code (grouped menu, tables, focused editor), then this site fills in its config.
+- [x] **Built 2026-12-19** (starter card 241): `docs/agent/studio-design.md`, "As built".
+- [ ] **Nathan decides**: should Staci see the Media library? It is administrators only, because it can delete original photos (`staffTools` in `src/sanity/kit.config.ts`).
+- [ ] **Short videos**: the seven clips in `public/guide-videos` show the old Studio. The steps are the same; the frame around them is not. Re-record when convenient.
 
 ### From 2026-11-04: the Portfolio is a gallery
 
