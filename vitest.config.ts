@@ -23,7 +23,11 @@ export default defineConfig({
       'src/lib/photo-hero.test.ts',
       'src/lib/heading-accent.test.ts',
       'src/lib/google-auth.test.ts',
-      'src/lib/guide-videos.test.ts',
+      // Card 242 (2026-12-19), the Site Guide wiki: node:test files.
+      'src/lib/guide-wiki.test.ts',
+      'src/lib/guide-glossary.test.ts',
+      'src/lib/guide-wording.test.ts',
+      'src/lib/preview-menu.test.ts',
       'src/lib/preview-structure.test.ts',
       'src/lib/preview-posted-draft.test.ts',
       'src/lib/preview-inline-edit.test.ts',

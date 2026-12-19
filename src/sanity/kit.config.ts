@@ -494,6 +494,15 @@ export const kitConfig: KitConfig = {
   guide: {
     guides,
     categories: GUIDE_CATEGORIES,
+    // The short list at the top of the Site Guide: the jobs Staci does most (card 242).
+    start: [
+      'start-here',
+      'portfolio-photos',
+      'prices',
+      'add-review',
+      'quick-update',
+      'edit-a-page',
+    ],
     view: makeGuideView,
     // "Help for this page" (card 110): which guides each document type shows.
     forType: GUIDES_FOR_TYPE,
