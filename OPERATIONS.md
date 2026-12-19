@@ -121,7 +121,7 @@ Since 2026-10-18 a document with a `publishAt` field can publish itself (PORTS.m
 
 ### Field comments
 
-Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). This is available by default in Sanity v6 and requires no plugin or config flag to enable.
+Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). This is available by default in Sanity v7 and requires no plugin or config flag to enable.
 
 **How Staci can use it:**
 
