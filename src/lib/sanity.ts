@@ -31,6 +31,7 @@ import { createClient, type SanityClient } from '@sanity/client';
 // @sanity/image-url 2.x exports the source type from its root; the old
 // `lib/types/types` deep path is not in the package's exports map any more.
 import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url';
+import { withoutGaps } from './sanity-gaps';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET ?? 'production';
@@ -118,7 +119,8 @@ export async function sanityFetch<T = any>(
 ): Promise<T> {
   if (c !== client) return c.fetch<T>(query, params);
   try {
-    return await fetchWithRetry<T>(query, params);
+    // A link to a deleted document leaves a null in a list; one of those stops a build (card 245).
+    return withoutGaps(await fetchWithRetry<T>(query, params));
   } catch (err) {
     if (import.meta.env.PROD) {
       throw new Error(`[sanity] fetch failed during a production build: ${String(err)}`);

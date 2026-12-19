@@ -20,6 +20,9 @@
 
 import type { KitConfig } from './kit/types';
 import { genericRules, plural, type CheckupRule } from '../lib/studio-checkup';
+import { addressRules } from '../lib/studio-checkup-addresses';
+import { RESERVED_SLUGS } from './preview-routes';
+import { site } from '../data/site';
 import { guides, GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE } from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
@@ -480,6 +483,13 @@ export const kitConfig: KitConfig = {
         seoTypes: SEO_TYPES,
         // `gallery`: the Portfolio's descriptions are optional; the page words its own.
         altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage', 'gallery'],
+      }),
+      // Card 245: redirects the build had to leave out, and untidy addresses. A type with
+      // a page of its own gets a route; project pages are retired (portfolio/[slug]).
+      ...addressRules({
+        reserved: RESERVED_SLUGS,
+        routes: { page: (slug) => `/${slug}` },
+        timeZone: site.timeZone,
       }),
       noPortfolioPhotos,
       staleRating,

@@ -2,7 +2,7 @@
 // Used by both the Services page and the homepage services grid.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { slugRule } from './_slugRule';
+import { addressRule } from '../addressRule';
 import { orderRankField } from '@sanity/orderable-document-list';
 
 export const service = defineType({
@@ -29,7 +29,7 @@ export const service = defineType({
       type: 'slug',
       description: 'URL-friendly version (auto-generated from name).',
       options: { source: 'name', maxLength: 96 },
-      validation: slugRule,
+      validation: addressRule(),
     }),
     defineField({
       name: 'price',

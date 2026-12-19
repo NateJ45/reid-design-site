@@ -157,8 +157,8 @@ export function gateClient(
 // -----------------------------------------------------------------------------
 // writeGate(): the starter's call, for its PORTABLE scripts (2026-10-18)
 // -----------------------------------------------------------------------------
-// scripts/publish-due.mjs (PORTS.md card 114) is a byte-identical copy of the
-// starter's and imports `writeGate` from this path. The starter's write-gate.mjs
+// The starter's PORTABLE scripts import `writeGate` from this path (scripts/publish-due.mjs
+// did until card 247 removed it; the call stays for any script of this site's own). The starter's write-gate.mjs
 // cannot replace this file (a dozen older scripts here use gateClient() and
 // assertWriteAllowed() above), so its writeGate() is added here with the same
 // rules: dry by default; on production the flag needs NCS_PRODUCTION_WRITE=yes

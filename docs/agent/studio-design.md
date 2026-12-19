@@ -142,8 +142,8 @@ Auburn's Home is a greeting, a picture of the website and a list of needs. This 
    reviews showing. Chips use tones 1 to 4 only, so ink text always passes.
 7. **Your website** (slim). Live, Updating or Failed, when it last updated, View the website. No live thumbnail of the
    home page: the photo wall is this Home's picture, and a second one would compete and slow the phone.
-8. **Coming up.** Announcements with a start or end date ahead. Hidden when there are none. `publishAt` belongs only to the
-   retired room story type.
+8. **Coming up.** Announcements with a start or end date ahead. Hidden when there are none. This is this site's own card
+   (`interface-reid/HomeCards.tsx`); nothing on the site publishes by itself (card 247), so it only lists dates the website reads.
 9. **Recent edits** and **Visitors** (with Google search numbers), as today.
 10. **Foot.** Site Guide, Ask Nathan, Show me around, How this screen works, What's new, the staff view switch.
 
@@ -227,9 +227,8 @@ From `brand/brand.config.json` and the site's tokens. WCAG contrast ratios, comp
   paper, and marks.
 - Menu words are never faded with opacity. The two tones above are the only ones.
 
-**Status pills** (words on ground): Live `#3f5140` on `#e6ebe2` 7.04; Changes `#6b4a16` on `#f4e6cb` 6.51; Scheduled `#33505a`
-on `#dfe8ea` 6.92; Needs doing `#9f2f1c` on `#f7e3dd` 5.86; Ended, Hidden `#5a4e46` on `#f1e7dc` 6.58; Draft is hollow, 7.92.
-Dark: `#c5d3bd` on `#2e3a2e` 7.63; `#ebcb94` on `#43341d` 7.73; `#bbd2d9` on `#263a41` 7.56; `#f2b5a6` on `#4a2219` 7.78.
+**Status pills** (words on ground): Live `#3f5140` on `#e6ebe2` 7.04; Changes `#6b4a16` on `#f4e6cb` 6.51; Needs doing `#9f2f1c` on `#f7e3dd` 5.86; Ended, Hidden `#5a4e46` on `#f1e7dc` 6.58; Draft is hollow, 7.92.
+Dark: `#c5d3bd` on `#2e3a2e` 7.63; `#ebcb94` on `#43341d` 7.73; `#f2b5a6` on `#4a2219` 7.78.
 These are the concept room's sage, clay and lake, so even the statuses are in the house palette.
 
 **Type.** Zodiak for the greeting, screen and card titles, menu names and prices; General Sans for everything read or

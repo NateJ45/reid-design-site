@@ -8,6 +8,7 @@ import SectionRenderer from '@/components/SectionRenderer.astro';
 import { getPage, getAllPageSlugs, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
+import { firstText } from '@/lib/page-title';
 
 export async function getStaticPaths() {
   // Defined inside getStaticPaths: Astro runs this function in an isolated
@@ -57,7 +58,8 @@ if (!pageDoc && import.meta.env.PROD) {
 }
 if (!pageDoc) return Astro.redirect('/404');
 
-const title = pageDoc.seoTitle ?? pageDoc.title ?? 'Reid Design';
+// firstText skips an empty box, so an untitled page still has a title (card 246).
+const title = firstText(pageDoc.seoTitle, pageDoc.title) ?? 'Reid Design';
 
 // Every page needs one h1. A page that opens with a hero block gets it from
 // the hero; one that opens with anything else (a text section, a gallery)
@@ -70,7 +72,7 @@ const description = pageDoc.seoDescription ?? '';
 const schemas = [
   breadcrumbSchema([
     { name: 'Home', url: site.url },
-    { name: pageDoc.title ?? 'Page', url: `${site.url}/${pageDoc.slug}/` },
+    { name: firstText(pageDoc.title) ?? 'Page', url: `${site.url}/${pageDoc.slug}/` },
   ]),
 ];
 ---
@@ -83,6 +85,6 @@ const schemas = [
   seoImage={pageDoc.seoImage}
   card={{ label: pageDoc.title }}
 >
-  {!opensWithHero && <h1 class="sr-only">{pageDoc.title ?? title}</h1>}
+  {!opensWithHero && <h1 class="sr-only">{firstText(pageDoc.title) ?? title}</h1>}
   <SectionRenderer sections={pageDoc.pageBuilder} idPrefix="page" />
 </BaseLayout>

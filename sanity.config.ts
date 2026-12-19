@@ -163,14 +163,13 @@ export default defineConfig({
   // RELEASES OFF (2026-09-29, as on stonesteps-50k). Sanity 6 ships a Releases
   // tool for bundling changes into a scheduled publish. This site has one
   // editor and a build that redeploys on publish, so a second publishing model
-  // beside the Publish button is a tab that can only confuse. A room story can
-  // still be timed: "Publish automatically at" (publish-due, card 114).
+  // beside the Publish button is a tab that can only confuse.
   releases: { enabled: false },
 
   // SCHEDULED DRAFTS OFF (2026-10-19). Like Releases, Scheduled Drafts is a paid
   // Sanity feature: on the free plan its navbar tool only shows "Upgrade to
-  // unlock". The site schedules with its own "Publish automatically at" field
-  // and publish-due, so the tool is hidden rather than left as a dead end.
+  // unlock". Nothing here publishes by itself (card 247), so the tool is hidden
+  // rather than left as a dead end.
   scheduledDrafts: { enabled: false },
 
   // TASKS OFF (2026-12-19, with the new interface): nobody here uses them. Comments stay ON:

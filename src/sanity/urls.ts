@@ -9,6 +9,8 @@
 // free to import them without a cycle. (structure.ts used to import
 // `urlForDoc` straight from sanity.config.ts, which was exactly that cycle.)
 
+import { site } from '../data/site.ts';
+
 // -----------------------------------------------------------------------------
 // Env access that works in BOTH bundlers. The sanity CLI defines
 // process.env.SANITY_STUDIO_*; the EMBEDDED /studio (bundled by Astro/Vite) has
@@ -26,17 +28,19 @@ export const envVal = (...names: string[]): string | undefined => {
   return undefined;
 };
 
-// Absolute base used by urlForDoc for "open this page on the live site" links.
-// reiddesignllc.com still serves the old Squarespace site until the DNS cutover,
-// so the default stays the workers.dev origin the built site actually answers
-// on. Override with SANITY_STUDIO_PREVIEW_URL (or PUBLIC_SITE_URL) at cutover.
+// The website's address for every link the Studio shows. The embedded /studio is
+// served by the site itself, so the browser's own origin is right on this computer
+// and on the live site alike. Outside a browser (the CLI, tests) it is the site's
+// own address. Setting SANITY_STUDIO_PREVIEW_URL (or PUBLIC_SITE_URL) overrides both.
+// It used to fall back to a workers.dev address, which the live Studio then showed (card 247).
 //
 // The Presentation tool does NOT use this: it drives the same-origin /preview/*
 // routes through relative URLs, because the Studio is embedded at /studio on
 // the site itself. See src/sanity/resolve.ts.
 export const SITE_URL_FOR_PREVIEW =
   envVal('SANITY_STUDIO_PREVIEW_URL', 'PUBLIC_SITE_URL') ||
-  'https://reid-design-site.nathanjnixon86.workers.dev';
+  (typeof window !== 'undefined' && window.location?.origin) ||
+  site.url;
 
 /**
  * Map a doc _type to its live-site PATH (no host).

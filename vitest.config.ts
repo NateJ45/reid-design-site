@@ -59,6 +59,13 @@ export default defineConfig({
       'src/lib/section-hidden.test.ts',
       'src/lib/section-picker.test.ts',
       'src/lib/section-lists.test.ts',
+      // Cards 245 to 247 (2026-12-19): node:test files (the studio-* ones are covered above).
+      'src/lib/page-title.test.ts',
+      'src/lib/deploy-files.test.ts',
+      'src/lib/web-address.test.ts',
+      'src/lib/sanity-gaps.test.ts',
+      'src/lib/short-links.test.ts',
+      'src/lib/no-scheduled-publishing.test.ts',
     ],
   },
 });

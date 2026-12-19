@@ -45,6 +45,7 @@ npm run format:check   # prettier (npm run format to fix)
 npm run test:unit      # vitest, then test:kit (the Studio kit's node:test files) and test:scripts
 npm test               # Playwright: smoke, reduced-motion, axe, light-only guard, reflow, scroll-reset
 npm run check:links    # linkinator over dist/client, after a build
+npm run test:awkward   # one build from deliberately odd content (card 245); CI runs it last in Static checks
 npm run parity         # static-output parity gate (preview markup must never reach the static build)
 node scripts/measure-columns.mjs <baseUrl> --paths /,/about/   # seams of the shared .split (card 91); MSYS_NO_PATHCONV=1 in Git Bash
 node scripts/sync-check.mjs   # drift gate for PORTABLE files; NCS_STARTER_DIR=<clone> to point at a starter

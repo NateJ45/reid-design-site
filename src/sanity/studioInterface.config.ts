@@ -316,7 +316,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         noun: 'saved sections',
         one: 'saved section',
         explain: 'Sections you keep to use again on other pages.',
-        emptyLead: 'Use "Save a section as preset" in the menu beside Publish on any page.',
+        emptyLead:
+          'Use "Save a section as preset" behind the three dots at the bottom right on any page.',
       },
       redirect: {
         title: 'Redirects',

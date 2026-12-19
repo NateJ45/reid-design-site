@@ -58,8 +58,7 @@ export type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
 
 export interface Guide {
   slug: string;
-  /** The last two are the starter's own names, in the shared phoneGuides.ts; mapped to ours below. */
-  category: GuideCategory | 'Pictures' | 'Housekeeping';
+  category: GuideCategory;
   title: string;
   /** A meaning from the icon registry, or an old guide icon name (the kit maps both). */
   icon: string;
@@ -497,10 +496,12 @@ export const guides: Guide[] = [
   },
   // Shared by every site (phoneGuides.ts, PORTABLE). The two left out do not fit here: Reid's
   // Post a photo only goes to the Portfolio (covered above), and "Earlier versions" is off.
-  ...phoneGuides(SITE.contactName, ['post-a-photo', 'earlier-versions']).map((guide) => ({
-    ...guide,
-    category: 'On your phone' as const,
-  })),
+  // All of them sit in our one phone section, so each of the starter's section names maps to it.
+  ...phoneGuides(SITE.contactName, ['post-a-photo', 'earlier-versions'], {
+    'Start here': 'On your phone',
+    Pictures: 'On your phone',
+    Housekeeping: 'On your phone',
+  }),
 
   // ------------------------------------------------------ Portfolio and photos
   {
@@ -1167,7 +1168,7 @@ export const guides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'Click the three dots beside the lower `Publish` and choose `Undo last change`. It steps back one change at a time.',
+            text: 'Click the three dots at the bottom right and choose `Undo last change`. It steps back one change at a time.',
           },
         ],
       },
@@ -1458,7 +1459,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page that has the section you like.',
-          'Click the three dots beside the lower `Publish`, then `Save a section as preset...`.',
+          'Click the three dots at the bottom right, then `Save a section as preset...`.',
           'Pick the section and give it a name you will know later.',
           'Click `Save section`.',
         ],
@@ -1626,7 +1627,7 @@ export const guides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page you are working on.',
-          'Click the three dots beside the lower `Publish`, then `Share a preview`.',
+          'Click the three dots at the bottom right, then `Share a preview`.',
           'Pick how long the link should work.',
           'Click `Make the link`, then `Copy`, and paste it into a text or an email.',
         ],
@@ -1963,7 +1964,7 @@ export const guides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'Click the three dots beside the lower `Publish`, then `Check this page...`. It lists photos with no description, empty sections, and links to a page that does not exist.',
+            text: 'Click the three dots at the bottom right, then `Check this page...`. It lists photos with no description, empty sections, and links to a page that does not exist.',
           },
         ],
       },
@@ -1992,7 +1993,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Just now' },
       {
         kind: 'p',
-        text: 'Click the three dots beside the lower `Publish` and choose `Undo last change`, as many times as you need. `Redo` puts it back.',
+        text: 'Click the three dots at the bottom right and choose `Undo last change`, as many times as you need. `Redo` puts it back.',
       },
       { kind: 'shot', key: 'publish-menu' },
       { kind: 'h', text: 'Everything since you last published' },
@@ -2046,7 +2047,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open it and click the three dots beside the lower `Publish`.',
+          'Open it and click the three dots at the bottom right.',
           'Choose `Take off the website`, then `Yes, take it off`.',
           'To put it back later, open it and press `Publish`. Your words are still there.',
         ],
@@ -2067,7 +2068,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open it and click the three dots beside the lower `Publish`.',
+          'Open it and click the three dots at the bottom right.',
           'Choose `Move to Trash`, then `Yes, move it to Trash`. It leaves the website a few minutes later.',
         ],
       },

@@ -37,13 +37,20 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
     marks: [
       {
         kind: 'ring',
-        x: 63.5,
-        y: 14,
-        w: 15,
-        h: 21,
+        x: 64,
+        y: 13.5,
+        w: 15.3,
+        h: 20.5,
         label: 'You have changes that visitors cannot see yet.',
       },
-      { kind: 'ring', x: 79, y: 7, w: 20, h: 36, label: 'Press this to put them on the website.' },
+      {
+        kind: 'ring',
+        x: 79.5,
+        y: 5,
+        w: 20,
+        h: 37,
+        label: 'Press this to put them on the website.',
+      },
     ],
   },
   'help-panel': {
@@ -62,10 +69,10 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   },
   'publish-menu': {
     src: '/guide-shots/publish-menu.webp',
-    alt: 'The foot of a page in the editor, with the menu open from the three dots beside Publish: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
+    alt: 'The foot of a page in the editor, with the menu open from the three dots at the bottom right: Share a preview, Save a section as preset, Check this page, Undo last change, Redo and Copy share link.',
     width: 700,
     height: 501,
-    marks: [{ kind: 'stone', x: 93, y: 91.5, label: 'Click the three dots to open this menu.' }],
+    marks: [{ kind: 'stone', x: 94.6, y: 93.1, label: 'Click the three dots to open this menu.' }],
   },
   'portfolio-photos': {
     src: '/guide-shots/portfolio-photos.webp',

@@ -12,7 +12,6 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient } from '@sanity/client';
-import { fileURLToPath as toPath } from 'node:url';
 import { decideWrite, gateClient, productionWriteRefusal } from './write-gate.mjs';
 
 const GATE = new URL('./write-gate.mjs', import.meta.url).href;
@@ -133,7 +132,7 @@ test('--apply with NCS_PRODUCTION_WRITE=yes passes the guard and attempts the wr
   assert.match(res.stderr, /example\.invalid|ENOTFOUND|EAI_AGAIN|fetch failed/i);
 });
 
-// --- writeGate(), for the starter's PORTABLE publish-due.mjs (card 114) -------
+// --- decideWrite(), the pure rule behind the gate (card 114) ------------------
 
 test('decideWrite: dry by default, the factor on production, the CI allowance', () => {
   const base = { processEnv: {}, dataset: 'production', factor: undefined };
@@ -154,23 +153,4 @@ test('decideWrite: dry by default, the factor on production, the CI allowance', 
     false,
   );
   assert.equal(decideWrite({ ...base, dataset: 'staging', argv: ['--apply'] }).write, true);
-});
-
-test('publish-due.mjs refuses --apply on production without the variable', () => {
-  const script = toPath(new URL('../publish-due.mjs', import.meta.url));
-  const env = {
-    ...process.env,
-    SANITY_AUTH_TOKEN: 'fake',
-    SANITY_PROJECT_ID: 'fake0000',
-    SANITY_DATASET: 'production',
-  };
-  delete env.NCS_PRODUCTION_WRITE;
-  delete env.GITHUB_ACTIONS;
-  const r = spawnSync(process.execPath, [script, '--apply'], {
-    env,
-    encoding: 'utf8',
-    timeout: 60_000,
-  });
-  assert.equal(r.status, 2, `${r.stdout}\n${r.stderr}`);
-  assert.match(r.stderr, /Refusing to write/);
 });
