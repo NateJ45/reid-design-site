@@ -20,7 +20,7 @@ items to "Recently closed" with a date, and prune that section when it grows.
 - [x] **Media library for Staci** (2026-12-19, Nathan: yes): `'media'` is in `staffTools` (`src/sanity/kit.config.ts`), and the Site Guide warns that deleting a photo there is for good.
 - [x] **Short videos** (2026-12-19): removed, with their recording scripts. They showed the old Studio.
 - [x] **The Site Guide is a wiki** (2026-12-19, starter cards 242 and 243): every page rewritten, `docs/agent/studio-guides.md`.
-- [ ] **Three Site Guide pictures** (2026-12-19): the Publish button (`start-here`), the help panel (`help-panel`) and the Quick update buttons (`quick-update`) wait for the test bench. The other three are retaken; the old Studio's are gone.
+- [x] **Site Guide pictures** (2026-12-19): all six retaken in the new Studio; the old Studio's are gone.
 
 ### From 2026-11-04: the Portfolio is a gallery
 
