@@ -9,7 +9,9 @@
 //   defineField({ name: 'pageBuilder', type: 'array', ..., ...pageBuilderAuthoring })
 //
 //   - the input: Sanity's own list plus "Insert a saved section"
-//     (components/PageBuilderInput.tsx);
+//     (components/PageBuilderInput.tsx). The Studio's interface swaps in its own
+//     "Add a section" window (interface/sectionPicker/withSectionLists.ts); this
+//     one is what shows when the interface is switched off;
 //   - the guardrails: gentle WARNINGS for empty sections, leftover [bracketed]
 //     prompts or example text, synced sections with nothing picked, and Reid
 //     Design's own rules (`pageRules` in sectionChecks.ts; src/lib/page-guardrails.ts).

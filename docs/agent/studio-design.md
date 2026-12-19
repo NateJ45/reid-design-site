@@ -193,7 +193,7 @@ Field names that do not exist are ignored, and a field's own `hidden` rule still
 - **Built-in pages, Site settings, Business info**: one column, full width, with their tabs. Their tabs are the map of the
   page, so no cards are pulled out of them.
 - **Process step, Value, Saved section, Redirect**: one column.
-- The section editor and the Live preview page outline come from the shared code. This site's picture grid in "+ Add item",
+- The section editor and the Live preview page outline come from the shared code. This site's section pictures, the same blocks on each page (`section-lists.test.ts`),
   section warnings, Look input (`SectionLookInput`), page navigator and layout handles must keep working beside them.
 
 **Ready to publish**, only for types with a real finish line, never blocking:
