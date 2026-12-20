@@ -2,6 +2,12 @@
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
+## 2026-12-20: Large drawings in the Studio (starter PORTS.md card 249)
+
+- One large pencil drawing of Reid Design's own (paint chips, a sample tag, tape; art by the studio, files in `public/studio-art/large/`) at the top of Home, an empty list or table, the welcome window and Quick update's finished screen. `largeArt: largeArtFrom('/studio-art/large')` in `studioInterface.config.ts`; how it works: "Large drawings" in `docs/agent/studio-interface.md`. Never in a menu, row, button or beside an error.
+- The `edit` drawing (a framed room) is shipped but unused: the portfolio is a photo gallery field on the Portfolio page, not a list, and the room story type is retired, so no empty list stands for it. Name a type in `lists` if one is ever added.
+- PORTABLE files copied from the starter with `tools/studio-interface/copy.mjs`.
+
 ## 2026-12-19: Fewer false warnings in the Checkup (starter PORTS.md card 248)
 
 - The Checkup and "Before you publish" treated a type the Checkup skips (`checkup.ignoreTypes`) as not there, so a link to one read as broken, and "redirect not in use" could never show. Both now look links up among everything published.
