@@ -14,6 +14,7 @@ import { EarthGlobeIcon } from '@sanity/icons/EarthGlobe';
 import { ImagesIcon } from '@sanity/icons/Images';
 import { TagIcon } from '@sanity/icons/Tag';
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
+import { largeArtFrom } from '../lib/studio-large-art';
 import { site } from '../data/site';
 import { ClientsSee, NoticesAhead, PhotoWall } from './interface-reid/HomeCards';
 import { MenuBrand } from './interface-reid/MenuBrand';
@@ -24,6 +25,11 @@ const SHOWING =
 
 export const studioInterfaceConfig: StudioInterfaceConfig = {
   timeZone: site.timeZone,
+
+  // Large drawings (card 249): one object each for Home, an empty list, the first step and a
+  // finished job. No `edit` drawing (the framed room): the portfolio is a photo gallery field on
+  // the Portfolio page, not a list, and the Room story type is retired, so no empty list stands for it.
+  largeArt: largeArtFrom('/studio-art/large'),
 
   // ---------------------------------------------------------------------------
   // The menu: a contents page. Words only while it is open, every list a row of its own.
