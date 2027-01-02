@@ -20,3 +20,4 @@ Loaded when you touch the share-card pipeline. Moved verbatim from the old CLAUD
 ## Safe to edit by hand: share cards
 
 - The share-card design constants (`CARD` and `TONES` in `scripts/lib/og-render.mjs`: colours, geometry, sizes) which branding photo of Staci each card uses (`src/data/card-portraits.mjs`; branding shoot only), and which of her finished rooms is taped into the margin of Home, About, Services, Contact and custom pages (`src/data/card-rooms.mjs`; her best shots only). Rebuild or `npm run og:cards -- rerender` to see a change, and `npm run og` for the fallback.
+- **`scripts/lib/og-margins.test.mjs` draws real cards and fails if a word is within 48px of an edge.** Run `npm ci` after a `satori` or `resvg` bump before judging cards by eye: an old local copy draws them differently from the live build (2027-01-01).
