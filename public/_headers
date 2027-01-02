@@ -67,7 +67,7 @@
 #                                          shop's affiliate images from arbitrary retailers; the
 #                                          shop went 2026-09-30, so this could now be narrowed.
 #                                          Left as-is on purpose: a separate, tested change.)
-#   font-src    'self'                     all three families are self-hosted via @fontsource
+#   font-src    'self'                     every face is our own file under /fonts/ (fetch-fonts.mjs)
 #   form-action api.web3forms.com          the no-JS fallback path of the contact form
 #
 # ADDING AN EMBED OR A THIRD PARTY: add its origin to the right directive HERE, on the

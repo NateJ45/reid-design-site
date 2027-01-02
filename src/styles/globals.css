@@ -35,8 +35,7 @@
    downloads them into public/fonts/ (gitignored) before every dev and build
    run and checks each against scripts/fonts.lock.json. Served from the site's
    own origin, which the license allows. Replaced Cormorant Garamond, Pinyon
-   Script and Source Sans 3 (the @fontsource packages are still installed;
-   removal is a PENDING item so this change does not also churn the lockfile).
+   Script and Source Sans 3; their @fontsource packages are gone (2027-01-01).
 
    Only the faces the design uses: Zodiak 300 and 400 with true italics,
    General Sans 400 / 500 / 600. No preload (the 2026-09-29 measurement in

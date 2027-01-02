@@ -616,12 +616,6 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
 - **Dead code after phase 2: DONE 2026-10-28** (refoundation phase E): all of
   it deleted in one commit, with the hero slideshow CSS that only
   `HeroBackground.astro` used.
-- **Remove the unused @fontsource packages** (cormorant-garamond, pinyon-script,
-  source-sans-3 variable, and now the static `@fontsource/source-sans-3` too: the
-  share cards moved to Zodiak and General Sans on 2026-09-30). Check nothing
-  else imports each (BaseLayout, BrandKit and FeaturedTestimonial mention
-  Cormorant), then drop them and their `_headers` / globals.css comments in one
-  commit.
 - **CI and Lighthouse build without a Sanity read token** (still true after card 138: the committed snapshot is the anonymous view on purpose, so private documents are not committed to a public repo; a token-backed export would add them). Anonymous reads
   return only the page singletons (dotted _ids like `service.*` are private),
   so `ci.yml` and `lighthouse.yml` audit pages with no services, testimonials
@@ -645,9 +639,6 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
   whole-string http(s) values instead of listing field names, skip the asset CDN,
   and write `$GITHUB_STEP_SUMMARY`. Needs a PORTS.md card in the starter (do not
   edit the starter from a site session); `scripts/propose-drift.mjs` can draft it.
-- **The mobile drawer has no Search entry.** The header shows a search icon beside
-  the hamburger on phones, but `MobileNav.tsx` (owned by another workstream in this
-  batch) was not touched. Add a "Search" row to the drawer.
 - **The `parity` normalizer gained rule 5 (island uid)** in
   `scripts/page-parity.mjs`; other branches hit the same false diff and may add the
   same rule. Keep one copy when merging.
@@ -687,17 +678,6 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
 
 ### Other queued items
 
-- **`OPERATIONS.md` still describes the old two-package world, and this session
-  could not touch it.** It was already modified in the working tree when the
-  2026-08-28 upgrade started (an uncommitted "Meet Staci bio" launch-blocker
-  line), so it was left alone deliberately rather than merged blind. Stale
-  sections to fix on the next pass: the Deploy section (`npm run deploy` is now
-  `wrangler deploy -c dist/server/wrangler.json`), the whole "Studio deploy" /
-  "run studio:deploy after every schema change" block (there is no studio deploy
-  any more), and the `npm --prefix studio` invocations. `CLAUDE.md`,
-  `docs/agent/deployment.md`, `docs/agent/sanity.md`,
-  `docs/agent/stack-and-config.md` and `docs/TESTING.md` were all updated in the
-  same session and are current.
 - **Radix dropped `aria-controls` from accordion triggers, and we accepted it.**
   The mandated clean lockfile re-resolve floated `@radix-ui/react-accordion`
   1.2.12 → 1.2.20, which stopped emitting `aria-controls` on the trigger button.
@@ -730,17 +710,6 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
   filled-button surface toward `--primary-accent` (#7A5D4C, 6:1 with white), or
   pin white button labels at >=18.66px bold. When either lands, raise that one
   assertion to `AA_BODY_TEXT`.
-- **Meta-refresh stubs for switched-off sections (out of the sitemap since
-  2026-09-28); none is live now.** (Checked 2026-10-03: `https://reiddesignllc.com/portfolio/` answers a real page, no refresh tag, since the Portfolio switch went ON 2026-10-02; the other eight sections were removed outright.) `tests/routes.ts` `hiddenRoutes` still lists `/portfolio` as a smoke-only entry; trimming it is a code change. The original note: `tests/routes.ts` `hiddenRoutes` documents this fully:
-  sections switched off in `siteSettings.sectionVisibility` make the page call
-  `Astro.redirect('/')`, which a static build bakes into a ~275-byte stub with
-  no `lang`, no `<main>`, no `h1`, no analytics tag, and a
-  `<meta http-equiv="refresh">`. Those stubs fail five axe rules. The axe sweeps
-  are scoped around them so the suite stays honest rather than
-  green-by-omission. The sitemap half is done (the `astro.config.mjs` filter
-  reads the same flags). Still open: the stubs answer 200 at their URLs; the
-  clean end state is turning the sections on once their content is real. See
-  `migration-docs/05-reid-design-2.0-changes.md`.
 - **`scripts/lib/sanity-lib.mjs` is installed but no script uses it yet.** It is
   the shared seed/patch plumbing (token-authed client, dry-run-by-default apply
   gate, Portable Text builders, idempotent asset uploader). The 46 existing
@@ -750,6 +719,8 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
   scripts, and take the dry-run gate seriously.
 
 ## Recently closed
+
+- 2027-01-01, queued code items: the five unused `@fontsource` packages removed; the phone menu ends with a Search row; `OPERATIONS.md` checked (the two-package wording was already gone on 2026-10-03; one Site stats line refreshed); `tests/routes.ts` `hiddenRoutes` was already empty, and `/portfolio` answers a real page.
 
 - 2026-10-28, refoundation phase D PR 3: Services and E-Design offer the photo hero as an Opening style (card 189, opt-in, unset on both); the street and hours stay hidden until ticked (card 196 riders).
 

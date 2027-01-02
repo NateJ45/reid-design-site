@@ -243,18 +243,12 @@ const htmlLayoutAttrs = layoutAttrs(layout);
         crossorigin preconnect would open a second, unused socket. */}
     <link rel="preconnect" href="https://cdn.sanity.io" />
 
-    {/* NO FONT PRELOAD, ON PURPOSE (measured 2026-09-29). A preload of
-        Cormorant's latin 400 file IS possible: a Vite `?url` import of
-        '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2'
-        returns exactly the hashed URL the @fontsource CSS points at (the old
-        note here said the hash made it impossible; that was only true of a
-        hand-typed path). It was built and measured, and it made things worse:
-        on Lighthouse mobile the 23KB font went out at high priority beside the
-        stylesheet and the hero photo, both finished about 150ms later, and LCP
-        (always the hero PHOTO here, never text) rose by roughly 250-300ms on
-        /, /about and /services. What a preload would buy, no reflow when the
-        font lands, the metric-matched fallback faces in globals.css already
-        buy for free. Revisit only if a page's LCP element becomes text.
+    {/* NO FONT PRELOAD, ON PURPOSE (measured 2026-09-29 on the old display
+        face): the font competed with the stylesheet and the hero photo and
+        LCP (always the hero PHOTO here, never text) rose by 250-300ms. What a
+        preload would buy, no reflow when the font lands, the metric-matched
+        fallback faces in globals.css already buy for free. Revisit only if a
+        page's LCP element becomes text.
         EXCEPTION (2026-10-03): HomeHero.astro preloads Zodiak-300 and Waterfall
         for the phone hero, where the subhead and buttons are above the fold
         and a late swap shifted them on Linux (docs/agent/changelog.md). */}
