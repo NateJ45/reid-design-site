@@ -23,6 +23,11 @@
 // pages) carry a taped print of one of her finished rooms there instead
 // (src/data/card-rooms.mjs).
 //
+// THE MARGIN. Every word sits at least 48px inside the card (CARD.safe).
+// Message apps round the corners and trim the edges, and a letter that hangs
+// below its line ("p", "y", "g") needs room under the box it is set in: at 40px
+// of padding the last line touched the bottom edge (2027-01-01).
+//
 // THE SQUARE CROP. WhatsApp, texts and some Messenger previews crop the middle
 // 630 x 630 (x 285 to 915). The logo and the big label live inside it, so the
 // crop still says who and what. Faces sit well left of x 285, so no crop ever
@@ -56,6 +61,8 @@ import sharp from 'sharp';
 export const CARD = {
   width: 1200,
   height: 630,
+  /** No word closer than this to any edge. */
+  safe: 48,
   // The site's tokens (src/styles/globals.css).
   c: {
     linen: '#F1E7DC',
@@ -73,7 +80,9 @@ export const CARD = {
   /** The photo strip down the left. */
   panel: { width: 360, target: { x: 0.46, y: 0.3 } },
   /** The words column: inside the square crop (x 285 to 915). */
-  col: { left: 404, width: 502, top: 46, bottom: 40 },
+  // bottom is the box; the hanging letters of the last line drop up to about
+  // 12px under it, which still leaves them inside `safe`.
+  col: { left: 404, width: 502, top: 48, bottom: 64 },
   /** Her logo: the RD monogram, then the wordmark beside it. */
   mast: { mark: 156, gap: 24, wordmark: 300 },
   label: { max: 124, min: 84, lineHeight: 0.94, tracking: -0.03 },
@@ -81,7 +90,7 @@ export const CARD = {
   fact: { size: 64, gap: 22 },
   line: { max: 30, min: 22, gap: 26, rule: 40 },
   tag: { height: 92, notch: 30, label: 32, price: 60, gap: 30 },
-  nameTag: { left: 8, bottom: 22, name: 36, role: 16 },
+  nameTag: { left: 24, bottom: 48, name: 36, role: 16 },
   /** Objects sit in the right-hand margin, bottom-aligned with the words. */
   side: { left: 916, width: 262, bottom: 40 },
   tape: { top: 494, caseSize: 100, bandLeft: 474, bandTop: 508, bandHeight: 64, inch: 120 },
@@ -186,7 +195,7 @@ export function balanceLines(text, maxEm, { tracking = 0, maxLines = 4 } = {}) {
 function checklistLayout(list, textRight) {
   const S = CARD.side;
   const left = Math.min(S.left, Math.max(textRight + 56, CARD.col.left + 280));
-  const width = Math.min(400, CARD.width - 22 - left);
+  const width = Math.min(400, CARD.width - (CARD.safe - 18) - left);
   const pad = 20;
   const box = 24; // the drawn check box
   const inner = width - pad * 2;
@@ -250,7 +259,13 @@ function layoutWords(content) {
         break;
       }
     }
-    if (!title) title = { size: CARD.title.min, lines: [content.title] };
+    // Longer than three lines at the floor: keep shrinking. A single unbroken
+    // line would run off the card.
+    for (let size = CARD.title.min - 2; !title && size >= 16; size -= 2) {
+      const lines = balanceLines(content.title, col.width / size, { maxLines: 4 });
+      if (lines) title = { size, lines };
+    }
+    if (!title) title = { size: 16, lines: [content.title] };
     below += 18 + title.lines.length * title.size * CARD.title.lineHeight;
   }
   if (content.fact) below += CARD.fact.gap + CARD.fact.size;
@@ -262,8 +277,10 @@ function layoutWords(content) {
       CARD.line.min,
       Math.min(CARD.line.max, Math.floor(room / gsEm(content.line))),
     );
-    line = { size, text: content.line };
-    below += CARD.line.gap + size * 1.15;
+    // Too long for one row even at the floor size: it wraps to the next.
+    const rows = Math.max(1, Math.ceil((gsEm(content.line) * size) / room));
+    line = { size, text: content.line, width: room };
+    below += CARD.line.gap + rows * size * 1.15;
   }
   // The tape measure runs under the words on Process.
   const reserve = content.object === 'tape' ? 150 : 0;
@@ -282,16 +299,16 @@ function layoutWords(content) {
       break;
     }
   }
-  // Nothing fits at the floor size: take the floor and let it run to 4 lines.
-  if (!label) {
-    label = {
-      size: L.min,
-      lines: balanceLines(content.label, col.width / L.min, {
-        tracking: L.tracking,
-        maxLines: 4,
-      }) ?? [content.label],
-    };
+  // Nothing fits at the floor size: let it run to 4 lines, and shrink below the
+  // floor until it does. A long page name must never leave the card.
+  for (let size = L.min; !label && size >= 32; size -= 2) {
+    const lines = balanceLines(content.label, col.width / size, {
+      tracking: L.tracking,
+      maxLines: 4,
+    });
+    if (lines && lines.length * size * L.lineHeight <= avail) label = { size, lines };
   }
+  if (!label) label = { size: 32, lines: [content.label] };
   // Where the words end on the right, so an object can sit beside them.
   const px = (t, size, tr) => textEm(t, tr) * size;
   const textRight =
