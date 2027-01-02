@@ -203,11 +203,12 @@ export async function createSatoriBackend({ root }) {
             left: col.left,
             top: 0,
             width: col.width,
-            height: CARD.height,
+            // The box ends where the words end. Never padding under a fixed height:
+            // satori 0.67 adds it outside the box, which left the words on the edge.
+            height: CARD.height - col.bottom - words.reserve,
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
-            paddingBottom: col.bottom + words.reserve,
           },
           stack,
         ),
