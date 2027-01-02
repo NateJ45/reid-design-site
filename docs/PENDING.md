@@ -720,7 +720,7 @@ templates) went live 2026-09-30 via PR #58 (3c17ab8). Left:
 
 ## Recently closed
 
-- 2027-01-01, queued code items: the five unused `@fontsource` packages removed; the phone menu ends with a Search row; `OPERATIONS.md` checked (the two-package wording was already gone on 2026-10-03; one Site stats line refreshed); `tests/routes.ts` `hiddenRoutes` was already empty, and `/portfolio` answers a real page.
+- 2027-01-01, queued code items: the five unused `@fontsource` packages removed; the phone menu gained a way to Search (first a row, then the same day a magnifier beside Close, because the row pushed the booking button off the first screen); `OPERATIONS.md` checked (the two-package wording was already gone on 2026-10-03; one Site stats line refreshed); `tests/routes.ts` `hiddenRoutes` was already empty, and `/portfolio` answers a real page.
 
 - 2026-10-28, refoundation phase D PR 3: Services and E-Design offer the photo hero as an Opening style (card 189, opt-in, unset on both); the street and hours stay hidden until ticked (card 196 riders).
 

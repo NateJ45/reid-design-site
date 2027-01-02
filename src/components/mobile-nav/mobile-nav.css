@@ -78,6 +78,7 @@
   width: auto;
 }
 .mnav__logo:focus-visible,
+.mnav__search:focus-visible,
 .mnav__close:focus-visible {
   outline: 2px solid var(--color-cream);
   outline-offset: 4px;
@@ -93,6 +94,29 @@
   color: var(--color-cream);
   font: 500 0.95rem/1 var(--font-body);
   cursor: pointer;
+}
+/* Search and Close share the right-hand end of the top row. Search is an icon
+   only, so it adds no height: the booking button stays on the first screen. */
+.mnav__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+.mnav__search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-cream);
+}
+.mnav__search svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
 }
 .mnav__close svg {
   width: 14px;
@@ -260,6 +284,19 @@
 .mnav__meta a:focus-visible {
   outline: 2px solid var(--color-cream);
   outline-offset: 2px;
+}
+
+/* The narrowest phones: keep logo, rating, search and Close on one line. */
+@media (max-width: 359px) {
+  .mnav__top {
+    gap: 0.5rem;
+  }
+  .mnav__logo img {
+    height: 3.5rem;
+  }
+  .mnav__rate {
+    font-size: 0.82rem;
+  }
 }
 
 /* ---- Motion: the ground fades up, the rows rise in one after another, the

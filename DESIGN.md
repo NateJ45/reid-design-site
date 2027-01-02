@@ -178,7 +178,9 @@ no decorative numbering.
   full-screen Walnut page, cream type throughout (4.9:1; Oat is used only for
   the arrows, the star and the sprig, since Oat text on Walnut is 3.75:1).
   Her cream logo top left with the Google rating (one star and the number)
-  just right of it, a plain "Close" with a cross top right (the "Reid Design,
+  just right of it, then a magnifier (to `/search`) and a plain "Close" with a
+  cross top right (Search is an icon, not a row, so the booking button stays
+  on the first screen; the "Reid Design,
   Plainfield" kicker line was dropped 2026-10-03 to save space), then the pages set large
   in Zodiak like a magazine's contents page: each name with a one-line
   italic note (`src/data/menu-notes.ts`, safe to edit, tested: short, no

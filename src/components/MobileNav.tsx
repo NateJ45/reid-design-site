@@ -11,9 +11,11 @@
 //             note under it (src/data/menu-notes.ts, safe to edit) and an
 //             arrow, hairlines between rows. The page you are on is italic
 //             with a small dot. Contact is added when the nav does not
-//             already link it, and Search is always the last row. At the foot: the cream booking
-//             button (no price), the Google rating when Staci has set it,
-//             then phone and email. One faint olive sprig grows in from the
+//             already link it. Search is a magnifier beside Close, not a
+//             row: as a row it pushed the booking button off the first
+//             screen (2027-01-01). At the foot: the cream booking button
+//             (no price), then phone and email. The Google rating, when
+//             Staci has set it, sits in the top row. One faint olive sprig grows in from the
 //             top as it opens.
 //   Motion    rows rise in one after another, the sprig draws in, ONLY
 //             under prefers-reduced-motion: no-preference. Without it
@@ -37,7 +39,7 @@
 // (Sanity siteSettings); the one-line notes from src/data/menu-notes.ts.
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import { CONTACT_ROW, SEARCH_ROW, menuNoteFor, normalizePath } from '@/data/menu-notes';
+import { CONTACT_ROW, menuNoteFor, normalizePath } from '@/data/menu-notes';
 import { Dialog } from 'radix-ui';
 import { telHref } from '@/lib/phone';
 import './mobile-nav/mobile-nav.css';
@@ -123,11 +125,9 @@ export default function MobileNav({
   const flat = links.flatMap((item) =>
     item.kind === 'flat' ? [{ label: item.label, href: item.href }] : item.items,
   );
-  const pages = flat.some((r) => normalizePath(r.href) === normalizePath(CONTACT_ROW.href))
+  const rows = flat.some((r) => normalizePath(r.href) === normalizePath(CONTACT_ROW.href))
     ? flat
     : [...flat, { label: CONTACT_ROW.label, href: CONTACT_ROW.href }];
-  // Search is linked from the footer only, so the menu closes with its own row.
-  const rows = [...pages, { ...SEARCH_ROW }];
 
   const close = () => setOpen(false);
 
@@ -204,14 +204,28 @@ export default function MobileNav({
                 </span>
               </p>
             )}
-            <Dialog.Close asChild>
-              <button type="button" className="mnav__close">
-                Close
-                <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-                  <path d="M1 1l12 12M13 1L1 13" />
+            <div className="mnav__tools">
+              <a
+                href="/search/"
+                onClick={close}
+                className="mnav__search"
+                aria-label="Search"
+                aria-current={isCurrent('/search/') ? 'page' : undefined}
+              >
+                <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                  <circle cx="7.5" cy="7.5" r="5.75" />
+                  <path d="M11.8 11.8L16.5 16.5" />
                 </svg>
-              </button>
-            </Dialog.Close>
+              </a>
+              <Dialog.Close asChild>
+                <button type="button" className="mnav__close">
+                  Close
+                  <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+                    <path d="M1 1l12 12M13 1L1 13" />
+                  </svg>
+                </button>
+              </Dialog.Close>
+            </div>
           </div>
 
           <nav className="mnav__list" aria-label="Primary mobile">
