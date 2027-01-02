@@ -10,8 +10,8 @@
 //             magazine's contents page: each name with a one-line italic
 //             note under it (src/data/menu-notes.ts, safe to edit) and an
 //             arrow, hairlines between rows. The page you are on is italic
-//             with a small dot. Contact is added as the last row when the
-//             nav does not already link it. At the foot: the cream booking
+//             with a small dot. Contact is added when the nav does not
+//             already link it, and Search is always the last row. At the foot: the cream booking
 //             button (no price), the Google rating when Staci has set it,
 //             then phone and email. One faint olive sprig grows in from the
 //             top as it opens.
@@ -37,7 +37,7 @@
 // (Sanity siteSettings); the one-line notes from src/data/menu-notes.ts.
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import { CONTACT_ROW, menuNoteFor, normalizePath } from '@/data/menu-notes';
+import { CONTACT_ROW, SEARCH_ROW, menuNoteFor, normalizePath } from '@/data/menu-notes';
 import { Dialog } from 'radix-ui';
 import { telHref } from '@/lib/phone';
 import './mobile-nav/mobile-nav.css';
@@ -123,9 +123,11 @@ export default function MobileNav({
   const flat = links.flatMap((item) =>
     item.kind === 'flat' ? [{ label: item.label, href: item.href }] : item.items,
   );
-  const rows = flat.some((r) => normalizePath(r.href) === normalizePath(CONTACT_ROW.href))
+  const pages = flat.some((r) => normalizePath(r.href) === normalizePath(CONTACT_ROW.href))
     ? flat
     : [...flat, { label: CONTACT_ROW.label, href: CONTACT_ROW.href }];
+  // Search is linked from the footer only, so the menu closes with its own row.
+  const rows = [...pages, { ...SEARCH_ROW }];
 
   const close = () => setOpen(false);
 

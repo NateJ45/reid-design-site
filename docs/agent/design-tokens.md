@@ -15,7 +15,7 @@
 
 Metric-matched fallback faces (`'Zodiak Fallback'`, `'General Sans Fallback'`) are declared in `src/styles/globals.css` so text set before the woff2 arrives does not shift layout.
 
-Font families are declared in the `@theme` block in `src/styles/globals.css` as `--font-display`, `--font-body`, `--font-mono` (plus `--font-script`), which Tailwind exposes as `font-display`, `font-body`, `font-mono`, `font-script` utility classes. The `@fontsource` packages for the old faces are still installed pending removal; nothing imports them for the site. **Known open item:** the OG share-card renderer (`scripts/lib/og-render*.mjs`) still draws with the old fonts (Cormorant Garamond, Source Sans 3); it has not been moved to Zodiak / General Sans.
+Font families are declared in the `@theme` block in `src/styles/globals.css` as `--font-display`, `--font-body`, `--font-mono` (plus `--font-script`), which Tailwind exposes as `font-display`, `font-body`, `font-mono`, `font-script` utility classes. The `@fontsource` packages for the old faces were removed 2027-01-01. The OG share-card renderer draws with Zodiak and General Sans (since 2026-09-30).
 
 ### Typographic micro-rules
 

@@ -22,10 +22,14 @@ export const MENU_NOTES: Record<string, string> = {
   '/faq': 'Straight answers to real questions',
   '/contact': 'Write to Staci',
   '/portfolio': 'Rooms I have finished',
+  '/search': 'Find a page or an answer',
 };
 
 /** The Contact row, added to the menu when the nav does not already link it. */
 export const CONTACT_ROW = { label: 'Contact', href: '/contact/' } as const;
+
+/** The Search row, always last in the menu. */
+export const SEARCH_ROW = { label: 'Search', href: '/search/' } as const;
 
 /** "/services/" and "/services" are the same page; "/" stays "/". */
 export function normalizePath(href: string): string {

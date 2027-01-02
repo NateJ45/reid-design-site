@@ -193,7 +193,7 @@ Dates are read at build time. If a start date has to land on an exact day and no
 
 ### Site stats
 
-Studio > menu > **Site stats** (zone analytics through `/api/stats`). Needs the `CF_ANALYTICS_TOKEN` Worker secret (set; Zone > Analytics > Read) and the preview cookie, which Staci gets by opening Live preview once. It is the duplicate of Home's **Visitors** card and goes once that card shows numbers (docs/PENDING.md).
+Studio > menu > **Site stats** (zone analytics through `/api/stats`). Needs the `CF_ANALYTICS_TOKEN` Worker secret (set; Zone > Analytics > Read) and the preview cookie, which Staci gets by opening Live preview once. It is the duplicate of Home's **Visitors** card and goes when Staci gets the Report, which replaces the 28-day view (docs/PENDING.md).
 
 ## The Studio kit: settings and switches (2026-10-18)
 
