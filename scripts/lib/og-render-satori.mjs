@@ -178,16 +178,16 @@ export async function createSatoriBackend({ root }) {
               ...GS,
               fontSize: words.line.size,
               color: tone.sub,
-              whiteSpace: 'nowrap',
             },
             [
               el('div', {
+                flexShrink: 0,
                 width: CARD.line.rule,
                 height: 2,
                 background: tone.sub,
                 marginRight: 16,
               }),
-              words.line.text,
+              el('div', { maxWidth: words.line.width, lineHeight: 1.15 }, words.line.text),
             ],
           ),
         );
@@ -216,7 +216,8 @@ export async function createSatoriBackend({ root }) {
       // The tape's inch figures (Process).
       if (content.object === 'tape') {
         const T = CARD.tape;
-        for (let i = 0; T.bandLeft + i * T.inch < CARD.width; i++) {
+        // Only the figures that sit fully inside the margin.
+        for (let i = 0; T.bandLeft + i * T.inch + 6 <= CARD.width - CARD.safe - 12; i++) {
           children.push(
             el(
               'div',

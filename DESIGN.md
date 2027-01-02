@@ -838,6 +838,9 @@ whose site it was or which page. Design F is an interiors-magazine cover:
   Oat, Services Linen, Process Espresso, E-Design Sandbar, FAQ Saddle, Contact
   Ink (the loudest), Privacy and projects Paper. Cream text on Walnut, Espresso
   and Ink only; never a Warm Bronze ground.
+- **Every word sits at least 48px inside the card** (`CARD.safe`), hanging
+  letters included. A long page name or title shrinks and wraps; it never runs
+  off the edge.
 - One faint botanical grows in from the top-right corner.
 - **A room print** where the margin is otherwise empty (Home, About, Services,
   Contact, custom pages): one of her finished rooms on a white mount, taped on
